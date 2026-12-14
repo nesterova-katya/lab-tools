@@ -5,96 +5,395 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Калькулятор контроля точности и повторяемости по ПГС (ГОСТ Р 50802-2021)</title>
 <style>
-  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
-  body { margin: 0; padding: 16px; background: #f3f5f8; color: #1e293b; }
-  .container { max-width: 1460px; margin: 0 auto; background: #fff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); padding: 24px; }
-  .header-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
-  h1 { margin: 0 0 6px 0; font-size: 20px; color: #0f172a; }
-  .subtitle { margin: 0; font-size: 13px; color: #64748b; }
-  .badge { background: #e0f2fe; color: #0369a1; font-weight: 700; font-size: 11px; padding: 6px 12px; border-radius: 6px; letter-spacing: 0.5px; }
-  
-  .meta-grid { display: grid; grid-template-columns: 2fr 0.8fr 1fr 1.2fr; gap: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; margin-bottom: 18px; }
-  .meta-item label { display: block; font-size: 11px; font-weight: 600; color: #64748b; text-transform: uppercase; margin-bottom: 5px; }
-  .meta-item input { width: 100%; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; background: #fefce8; }
-  
-  .table-wrap { overflow-x: auto; margin-bottom: 16px; border: 1px solid #cbd5e1; border-radius: 8px; }
-  table { width: 100%; border-collapse: collapse; min-width: 1320px; font-size: 12.5px; }
-  th { background: #e2e8f0; color: #1e293b; font-weight: 600; padding: 8px 6px; border: 1px solid #cbd5e1; text-align: center; line-height: 1.25; }
-  th.sub { background: #f1f5f9; font-size: 11.5px; }
-  td { padding: 8px 6px; border: 1px solid #cbd5e1; text-align: center; vertical-align: middle; }
-  td.comp { text-align: left; font-weight: 600; padding-left: 10px; background: #f8fafc; white-space: nowrap; }
-  
-  input.num, select.unit {
+  :root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --border: #d0d7de;
+    --header-bg: #e2e8f0;
+    --sub-bg: #eef2f6;
+    --input-bg: #fffde7;
+    --input-border: #e6c200;
+    --primary: #1e3a5f;
+    --accent: #0f766e;
+    --btn-blue: #2563eb;
+    --ok-bg: #dcfce7;
+    --ok-text: #166534;
+    --bad-bg: #fee2e2;
+    --bad-text: #991b1b;
+    --text: #1e293b;
+    --muted: #64748b;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13px;
+  }
+
+  .container {
+    max-width: 1420px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.07);
+    padding: 24px 28px;
+    border: 1px solid #e2e8f0;
+  }
+
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  .title-block h1 {
+    margin: 0 0 4px 0;
+    font-size: 20px;
+    color: var(--primary);
+    font-weight: 700;
+  }
+
+  .title-block p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .badge {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.2fr 1.5fr;
+    gap: 14px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+  }
+
+  .meta-field label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 5px;
+  }
+
+  .meta-field input {
     width: 100%;
-    padding: 6px 6px;
-    border: 1px solid #cbd5e1;
+    padding: 7px 10px;
+    border: 1px solid var(--input-border);
+    background: var(--input-bg);
+    border-radius: 6px;
+    font-size: 13px;
+    color: var(--text);
+    font-family: inherit;
+  }
+
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-bottom: 16px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    font-size: 12.5px;
+  }
+
+  th, td {
+    border: 1px solid var(--border);
+    padding: 7px 6px;
+    vertical-align: middle;
+  }
+
+  thead tr:first-child th {
+    background: var(--header-bg);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 12px;
+  }
+
+  thead tr:nth-child(2) th {
+    background: var(--sub-bg);
+    color: #334155;
+    font-weight: 600;
+    font-size: 11.5px;
+  }
+
+  td.comp-name {
+    text-align: left;
+    font-weight: 600;
+    padding-left: 10px;
+    white-space: nowrap;
+    background: #fcfcfd;
+  }
+
+  select, input.num-in {
+    width: 100%;
+    padding: 5px 6px;
+    border: 1px solid var(--input-border);
+    background: var(--input-bg);
     border-radius: 5px;
-    background: #fefce8;
     font-size: 12.5px;
     text-align: center;
-    color: #0f172a;
+    color: var(--text);
+    font-family: inherit;
   }
-  input.num:focus, select.unit:focus, .meta-item input:focus { outline: 2px solid #0284c7; border-color: #0284c7; }
-  
-  /* Ширина колонок, чтобы 5-6 знаков помещались целиком */
-  .col-comp { min-width: 175px; }
-  .col-unit { min-width: 78px; }
-  .col-pas  { min-width: 92px; }
-  .col-unc  { min-width: 92px; }
-  .col-meas { min-width: 94px; }
-  .col-calc { min-width: 66px; background: #f8fafc; font-variant-numeric: tabular-nums; }
-  .col-c    { min-width: 68px; background: #f0f9ff; font-weight: 700; color: #0369a1; }
-  .col-k    { min-width: 62px; background: #f8fafc; color: #475569; }
-  
-  .status-pass { background: #dcfce7; color: #166534; font-weight: 700; padding: 4px 8px; border-radius: 4px; display: inline-block; min-width: 44px; }
-  .status-fail { background: #fee2e2; color: #991b1b; font-weight: 700; padding: 4px 8px; border-radius: 4px; display: inline-block; min-width: 44px; }
-  .status-empty { color: #94a3b8; }
 
-  .actions { display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
-  button { padding: 8px 14px; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; font-size: 13px; font-weight: 600; cursor: pointer; color: #334155; }
-  button:hover { background: #f1f5f9; }
-  button.primary { background: #0284c7; color: #fff; border-color: #0284c7; }
-  button.primary:hover { background: #0369a1; }
-  button.print { background: #0d9488; color: #fff; border-color: #0d9488; }
-  button.print:hover { background: #0f766e; }
+  select {
+    min-width: 72px;
+    cursor: pointer;
+  }
 
-  .notes { background: #f8fafc; border-left: 4px solid #0284c7; padding: 12px 16px; border-radius: 6px; font-size: 12px; color: #475569; line-height: 1.5; }
-  .notes b { color: #0f172a; }
+  input.num-in {
+    min-width: 78px;
+  }
+
+  input.num-in:focus, select:focus, .meta-field input:focus {
+    outline: 2px solid #3b82f6;
+    background: #ffffff;
+  }
+
+  td.c-ppm {
+    background: #f0f9ff;
+    color: #0369a1;
+    font-weight: 700;
+  }
+
+  td.calc {
+    background: #ffffff;
+    font-variant-numeric: tabular-nums;
+  }
+
+  td.k-col {
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+  }
+
+  .status-pill {
+    display: inline-block;
+    min-width: 44px;
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: 12px;
+  }
+
+  .status-ok {
+    background: var(--ok-bg);
+    color: var(--ok-text);
+  }
+
+  .status-bad {
+    background: var(--bad-bg);
+    color: var(--bad-text);
+  }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  button {
+    border: none;
+    border-radius: 7px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: opacity 0.15s ease;
+  }
+
+  button:hover { opacity: 0.9; }
+
+  .btn-clear {
+    background: #e2e8f0;
+    color: #334155;
+  }
+
+  .btn-demo {
+    background: var(--btn-blue);
+    color: #ffffff;
+  }
+
+  .btn-print {
+    background: var(--accent);
+    color: #ffffff;
+  }
+
+  .notes {
+    background: #f8fafc;
+    border-left: 4px solid #0284c7;
+    border-radius: 6px;
+    padding: 12px 16px;
+    color: #334155;
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .notes strong {
+    display: block;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+
+  .notes ol {
+    margin: 0;
+    padding-left: 18px;
+  }
+
+  /* Автоматическая подгонка под 1 альбомный лист А4 при печати */
+  @page {
+    size: A4 landscape;
+    margin: 8mm;
+  }
 
   @media print {
-    body { background: #fff; padding: 0; }
-    .container { box-shadow: none; padding: 0; max-width: 100%; }
-    .actions { display: none; }
-    input.num, select.unit, .meta-item input { border: none; background: transparent; padding: 2px; }
+    html, body {
+      width: 100%;
+      background: #ffffff !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .container {
+      max-width: 100% !important;
+      width: 100% !important;
+      box-shadow: none !important;
+      border: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+
+    .actions {
+      display: none !important;
+    }
+
+    .table-wrap {
+      overflow: visible !important;
+    }
+
+    table {
+      width: 100% !important;
+      table-layout: auto !important;
+      font-size: 9.5px !important;
+    }
+
+    th, td {
+      padding: 4px 3px !important;
+    }
+
+    thead tr:first-child th {
+      font-size: 9.5px !important;
+    }
+
+    thead tr:nth-child(2) th {
+      font-size: 8.8px !important;
+    }
+
+    select, input.num-in {
+      min-width: 0 !important;
+      width: 100% !important;
+      padding: 2px 2px !important;
+      font-size: 9.5px !important;
+      border: 1px solid #cbd5e1 !important;
+      appearance: none !important;
+      -webkit-appearance: none !important;
+    }
+
+    .meta-grid {
+      padding: 7px 10px !important;
+      margin-bottom: 10px !important;
+      gap: 8px !important;
+    }
+
+    .meta-field input {
+      padding: 4px 6px !important;
+      font-size: 10.5px !important;
+    }
+
+    .top-bar {
+      margin-bottom: 10px !important;
+    }
+
+    .title-block h1 {
+      font-size: 15px !important;
+    }
+
+    .title-block p {
+      font-size: 10.5px !important;
+    }
+
+    .status-pill {
+      min-width: 30px !important;
+      padding: 2px 4px !important;
+      font-size: 9px !important;
+    }
+
+    .notes {
+      padding: 7px 10px !important;
+      font-size: 9.5px !important;
+      line-height: 1.4 !important;
+    }
   }
 </style>
 </head>
 <body>
+
 <div class="container">
-  <div class="header-top">
-    <div>
+  <div class="top-bar">
+    <div class="title-block">
       <h1>Калькулятор контроля точности и повторяемости по ПГС (ГОСТ Р 50802-2021)</h1>
-      <p class="subtitle">Веб-прототип автоматизации лабораторного ВЛК (метод расчёта от мг/м³)</p>
+      <p>Веб-прототип автоматизации лабораторного ВЛК (метод расчёта от мг/м³)</p>
     </div>
     <div class="badge">ДЕМО-ВЕРСИЯ • ПОРТФОЛИО</div>
   </div>
 
   <div class="meta-grid">
-    <div class="meta-item">
+    <div class="meta-field">
       <label>Паспорт ПГС № / Баллон</label>
       <input type="text" id="passportNo" value="М-32801 (Баллон № BSN103, ГСО 10607-2015)">
     </div>
-    <div class="meta-item">
+    <div class="meta-field">
       <label>Объём пробы, мл</label>
-      <input type="text" id="vol" value="0,20">
+      <input type="text" id="sampleVol" value="0,20">
     </div>
-    <div class="meta-item">
+    <div class="meta-field">
       <label>Дата контроля</label>
-      <input type="date" id="ctrlDate" value="2026-12-14">
+      <input type="date" id="controlDate" value="2026-12-14">
     </div>
-    <div class="meta-item">
+    <div class="meta-field">
       <label>Исполнитель</label>
-      <input type="text" id="operator" value="Иванов И.И.">
+      <input type="text" id="operatorName" value="Иванов И.И.">
     </div>
   </div>
 
@@ -102,30 +401,30 @@
     <table>
       <thead>
         <tr>
-          <th rowspan="2" class="col-comp">Компонент</th>
+          <th rowspan="2">Компонент</th>
           <th colspan="4">Паспортные данные ПГС (СО)</th>
           <th colspan="2">Хроматограф, мг/м³</th>
           <th colspan="2">Пересчёт в ppm</th>
           <th colspan="3">Повторяемость (сходимость)</th>
           <th colspan="4">Точность (ГОСТ Р 50802-2021)</th>
-          <th rowspan="2" class="col-k">Коэф.<br>K</th>
+          <th rowspan="2">Коэф.<br>K</th>
         </tr>
         <tr>
-          <th class="sub col-unit">Ед.<br>изм.</th>
-          <th class="sub col-pas">Значение</th>
-          <th class="sub col-unc">Неопр. U</th>
-          <th class="sub col-c">С,<br>ppm</th>
-          <th class="sub col-meas">Замер 1</th>
-          <th class="sub col-meas">Замер 2</th>
-          <th class="sub col-calc">С1,<br>ppm</th>
-          <th class="sub col-calc">С2,<br>ppm</th>
-          <th class="sub col-calc">|С1−С2|</th>
-          <th class="sub col-calc">Норм.<br>r</th>
-          <th class="sub col-calc">Статус</th>
-          <th class="sub col-calc">Хср,<br>ppm</th>
-          <th class="sub col-calc">Кк</th>
-          <th class="sub col-calc">CD,<br>ppm</th>
-          <th class="sub col-calc">Статус</th>
+          <th>Ед.<br>изм.</th>
+          <th>Значение</th>
+          <th>Неопр. U</th>
+          <th>C,<br>ppm</th>
+          <th>Замер 1</th>
+          <th>Замер 2</th>
+          <th>C1,<br>ppm</th>
+          <th>C2,<br>ppm</th>
+          <th>|C1−C2|</th>
+          <th>Норм.<br>r</th>
+          <th>Статус</th>
+          <th>Хср,<br>ppm</th>
+          <th>Кк</th>
+          <th>CD,<br>ppm</th>
+          <th>Статус</th>
         </tr>
       </thead>
       <tbody id="calcBody"></tbody>
@@ -133,155 +432,175 @@
   </div>
 
   <div class="actions">
-    <button onclick="clearFields()">Очистить поля</button>
-    <button class="primary" onclick="loadDemo()">Загрузить пример паспорта</button>
-    <button class="print" onclick="window.print()">Печать / PDF</button>
+    <button type="button" class="btn-clear" onclick="clearAll()">Очистить поля</button>
+    <button type="button" class="btn-demo" onclick="loadDemo()">Загрузить пример паспорта</button>
+    <button type="button" class="btn-print" onclick="window.print()">Печать / PDF</button>
   </div>
 
   <div class="notes">
-    <b>Как работает расчёт:</b><br>
-    1. Введите данные из паспорта баллона ПГС в жёлтые поля (выберите единицы <b>% об.</b>, <b>мг/м³</b> или <b>ppm</b>) и укажите расширенную неопределённость U в тех же единицах.<br>
-    2. Внесите два параллельных измерения с хроматографа в <b>мг/м³</b>. Перевод в ppm выполняется делением на коэффициент K (1,417; 2,000; 2,583 при 20 °C и 101,3 кПа).<br>
-    3. Нормативы повторяемости (r) и критическая разность (CD = 1/√2 · √(R² − r²/2 + U²)) рассчитываются автоматически по Таблице 2 ГОСТ Р 50802-2021.
+    <strong>Как работает расчёт:</strong>
+    <ol>
+      <li>Введите данные из паспорта баллона ПГС в жёлтые поля (выберите единицы <b>% об.</b>, <b>мг/м³</b> или <b>ppm</b>) и укажите расширенную неопределённость U в тех же единицах.</li>
+      <li>Внесите два параллельных измерения с хроматографа в <b>мг/м³</b>. Перевод в ppm выполняется делением на коэффициент K (1,417; 2,000; 2,583 при 20 °C и 101,3 кПа).</li>
+      <li>Нормативы повторяемости (r) и критическая разность (CD = 1/√2 · √(R² − r²/2 + U²)) рассчитываются автоматически по Таблице 2 ГОСТ Р 50802-2021.</li>
+    </ol>
   </div>
 </div>
 
 <script>
-const components = [
-  { id: 'h2s', name: 'Сероводород (H₂S)', k: 1.417 },
-  { id: 'ch3sh', name: 'Метилмеркаптан (CH₃SH)', k: 2.000 },
-  { id: 'c2h5sh', name: 'Этилмеркаптан (C₂H₅SH)', k: 2.583 }
+const COMPONENTS = [
+  { id: 'h2s', name: 'Сероводород (H₂S)', k: 1.417, demo: { unit: '%', val: '0.00139', u: '0.00011', m1: '19.6963', m2: '19.8380' } },
+  { id: 'ch3sh', name: 'Метилмеркаптан (CH₃SH)', k: 2.000, demo: { unit: '%', val: '0.00097', u: '0.00008', m1: '19.4000', m2: '19.6000' } },
+  { id: 'c2h5sh', name: 'Этилмеркаптан (C₂H₅SH)', k: 2.583, demo: { unit: '%', val: '0.00075', u: '0.00006', m1: '19.3725', m2: '19.6308' } }
 ];
 
-function parseNum(val) {
-  if (val === null || val === undefined) return NaN;
-  const s = String(val).trim().replace(',', '.');
-  if (s === '') return NaN;
-  return Number(s);
+function parseNum(str) {
+  if (str === null || str === undefined) return NaN;
+  const cleaned = String(str).trim().replace(',', '.');
+  if (cleaned === '') return NaN;
+  return Number(cleaned);
 }
 
-function getLimits(x) {
+function round6(val) {
+  return Math.round(val * 1e6) / 1e6;
+}
+
+function toPpm(val, unit, k) {
+  if (isNaN(val)) return NaN;
+  if (unit === '%') return val * 10000;
+  if (unit === 'mg') return val / k;
+  return val;
+}
+
+function getLimits(xMean) {
+  const x = round6(xMean);
   if (x <= 3) return { r: 1.0, R: 1.5 };
   if (x <= 10) return { r: 1.5, R: 3.0 };
   if (x <= 30) return { r: 3.0, R: 6.0 };
   return { r: 5.0, R: 11.0 };
 }
 
-function toPpm(val, unit, k) {
-  if (isNaN(val)) return NaN;
-  if (unit === '% об.') return val * 10000;
-  if (unit === 'мг/м³') return val / k;
-  return val;
-}
-
-function renderRows() {
+function buildRows() {
   const tbody = document.getElementById('calcBody');
-  tbody.innerHTML = components.map((c, idx) => `
-    <tr>
-      <td class="comp">${c.name}</td>
+  tbody.innerHTML = '';
+  COMPONENTS.forEach((comp, idx) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="comp-name">${comp.name}</td>
       <td>
-        <select class="unit" id="unit_${idx}" onchange="recalc()">
-          <option value="% об.">% об.</option>
-          <option value="мг/м³">мг/м³</option>
+        <select id="unit_${idx}" onchange="recalc()">
+          <option value="%">% об.</option>
+          <option value="mg">мг/м³</option>
           <option value="ppm">ppm</option>
         </select>
       </td>
-      <td><input type="text" class="num" id="pas_${idx}" oninput="recalc()"></td>
-      <td><input type="text" class="num" id="unc_${idx}" oninput="recalc()"></td>
-      <td class="col-c" id="c_${idx}">—</td>
-      <td><input type="text" class="num" id="m1_${idx}" oninput="recalc()"></td>
-      <td><input type="text" class="num" id="m2_${idx}" oninput="recalc()"></td>
-      <td class="col-calc" id="c1_${idx}">—</td>
-      <td class="col-calc" id="c2_${idx}">—</td>
-      <td class="col-calc" id="diff_${idx}">—</td>
-      <td class="col-calc" id="r_${idx}">—</td>
-      <td class="col-calc" id="st_r_${idx}"><span class="status-empty">—</span></td>
-      <td class="col-calc" id="xavg_${idx}">—</td>
-      <td class="col-calc" id="kk_${idx}">—</td>
-      <td class="col-calc" id="cd_${idx}">—</td>
-      <td class="col-calc" id="st_cd_${idx}"><span class="status-empty">—</span></td>
-      <td class="col-k">${c.k.toFixed(3)}</td>
-    </tr>
-  `).join('');
+      <td><input class="num-in" type="text" id="val_${idx}" oninput="recalc()"></td>
+      <td><input class="num-in" type="text" id="u_${idx}" oninput="recalc()"></td>
+      <td class="c-ppm" id="cppm_${idx}">—</td>
+      <td><input class="num-in" type="text" id="m1_${idx}" oninput="recalc()"></td>
+      <td><input class="num-in" type="text" id="m2_${idx}" oninput="recalc()"></td>
+      <td class="calc" id="c1_${idx}">—</td>
+      <td class="calc" id="c2_${idx}">—</td>
+      <td class="calc" id="diff_${idx}">—</td>
+      <td class="calc" id="r_${idx}">—</td>
+      <td class="calc" id="st_rep_${idx}">—</td>
+      <td class="calc" id="mean_${idx}">—</td>
+      <td class="calc" id="kk_${idx}">—</td>
+      <td class="calc" id="cd_${idx}">—</td>
+      <td class="calc" id="st_acc_${idx}">—</td>
+      <td class="k-col">${comp.k.toFixed(3)}</td>
+    `;
+    tbody.appendChild(tr);
+  });
 }
 
 function recalc() {
-  components.forEach((c, idx) => {
+  COMPONENTS.forEach((comp, idx) => {
     const unit = document.getElementById(`unit_${idx}`).value;
-    const pas = parseNum(document.getElementById(`pas_${idx}`).value);
-    const unc = parseNum(document.getElementById(`unc_${idx}`).value);
+    const rawVal = parseNum(document.getElementById(`val_${idx}`).value);
+    const rawU = parseNum(document.getElementById(`u_${idx}`).value);
     const m1 = parseNum(document.getElementById(`m1_${idx}`).value);
     const m2 = parseNum(document.getElementById(`m2_${idx}`).value);
 
-    const cPpm = toPpm(pas, unit, c.k);
-    const uPpm = toPpm(unc, unit, c.k);
-    document.getElementById(`c_${idx}`).textContent = isNaN(cPpm) ? '—' : cPpm.toFixed(2);
+    const cPpm = toPpm(rawVal, unit, comp.k);
+    const uPpm = toPpm(rawU, unit, comp.k);
+    const c1 = isNaN(m1) ? NaN : m1 / comp.k;
+    const c2 = isNaN(m2) ? NaN : m2 / comp.k;
 
-    const c1 = isNaN(m1) ? NaN : m1 / c.k;
-    const c2 = isNaN(m2) ? NaN : m2 / c.k;
+    document.getElementById(`cppm_${idx}`).textContent = isNaN(cPpm) ? '—' : cPpm.toFixed(2);
     document.getElementById(`c1_${idx}`).textContent = isNaN(c1) ? '—' : c1.toFixed(2);
     document.getElementById(`c2_${idx}`).textContent = isNaN(c2) ? '—' : c2.toFixed(2);
 
     if (!isNaN(c1) && !isNaN(c2)) {
-      const diff = Math.abs(c1 - c2);
-      const xavg = (c1 + c2) / 2;
-      const lim = getLimits(xavg);
-      const passR = Math.round(diff * 1e6) <= Math.round(lim.r * 1e6);
+      const diff = round6(Math.abs(c1 - c2));
+      const mean = round6((c1 + c2) / 2);
+      const { r, R } = getLimits(mean);
+      const repOk = diff <= round6(r);
 
       document.getElementById(`diff_${idx}`).textContent = diff.toFixed(2);
-      document.getElementById(`r_${idx}`).textContent = lim.r.toFixed(1);
-      document.getElementById(`st_r_${idx}`).innerHTML = passR
-        ? '<span class="status-pass">уд.</span>'
-        : '<span class="status-fail">неуд.</span>';
-      document.getElementById(`xavg_${idx}`).textContent = xavg.toFixed(2);
+      document.getElementById(`r_${idx}`).textContent = r.toFixed(1);
+      document.getElementById(`st_rep_${idx}`).innerHTML = repOk
+        ? '<span class="status-pill status-ok">уд.</span>'
+        : '<span class="status-pill status-bad">неуд.</span>';
+      document.getElementById(`mean_${idx}`).textContent = mean.toFixed(2);
 
-      if (!isNaN(cPpm) && !isNaN(uPpm)) {
-        const kk = Math.abs(xavg - cPpm);
-        const cd = (1 / Math.SQRT2) * Math.sqrt(lim.R * lim.R - (lim.r * lim.r) / 2 + uPpm * uPpm);
-        const passCd = Math.round(kk * 1e6) <= Math.round(cd * 1e6);
-
+      if (!isNaN(cPpm)) {
+        const kk = round6(Math.abs(mean - cPpm));
         document.getElementById(`kk_${idx}`).textContent = kk.toFixed(2);
-        document.getElementById(`cd_${idx}`).textContent = cd.toFixed(2);
-        document.getElementById(`st_cd_${idx}`).innerHTML = passCd
-          ? '<span class="status-pass">уд.</span>'
-          : '<span class="status-fail">неуд.</span>';
+
+        if (!isNaN(uPpm)) {
+          const cd = round6((1 / Math.SQRT2) * Math.sqrt(R * R - (r * r) / 2 + uPpm * uPpm));
+          const accOk = kk <= cd;
+          document.getElementById(`cd_${idx}`).textContent = cd.toFixed(2);
+          document.getElementById(`st_acc_${idx}`).innerHTML = accOk
+            ? '<span class="status-pill status-ok">уд.</span>'
+            : '<span class="status-pill status-bad">неуд.</span>';
+        } else {
+          document.getElementById(`cd_${idx}`).textContent = '—';
+          document.getElementById(`st_acc_${idx}`).textContent = '—';
+        }
       } else {
         document.getElementById(`kk_${idx}`).textContent = '—';
         document.getElementById(`cd_${idx}`).textContent = '—';
-        document.getElementById(`st_cd_${idx}`).innerHTML = '<span class="status-empty">—</span>';
+        document.getElementById(`st_acc_${idx}`).textContent = '—';
       }
     } else {
-      ['diff_', 'r_', 'xavg_', 'kk_', 'cd_'].forEach(p => document.getElementById(`${p}${idx}`).textContent = '—');
-      document.getElementById(`st_r_${idx}`).innerHTML = '<span class="status-empty">—</span>';
-      document.getElementById(`st_cd_${idx}`).innerHTML = '<span class="status-empty">—</span>';
+      ['diff', 'r', 'st_rep', 'mean', 'kk', 'cd', 'st_acc'].forEach(key => {
+        document.getElementById(`${key}_${idx}`).textContent = '—';
+      });
     }
   });
 }
 
 function loadDemo() {
-  const demo = [
-    { unit: '% об.', pas: '0,00139', unc: '0,00011', m1: '19,6963', m2: '19,8380' },
-    { unit: '% об.', pas: '0,00097', unc: '0,00008', m1: '19,4000', m2: '19,6000' },
-    { unit: '% об.', pas: '0,00075', unc: '0,00006', m1: '19,3725', m2: '19,6308' }
-  ];
-  demo.forEach((d, idx) => {
-    document.getElementById(`unit_${idx}`).value = d.unit;
-    document.getElementById(`pas_${idx}`).value = d.pas;
-    document.getElementById(`unc_${idx}`).value = d.unc;
-    document.getElementById(`m1_${idx}`).value = d.m1;
-    document.getElementById(`m2_${idx}`).value = d.m2;
+  document.getElementById('passportNo').value = 'М-32801 (Баллон № BSN103, ГСО 10607-2015)';
+  document.getElementById('sampleVol').value = '0,20';
+  document.getElementById('controlDate').value = '2026-12-14';
+  document.getElementById('operatorName').value = 'Иванов И.И.';
+  COMPONENTS.forEach((comp, idx) => {
+    document.getElementById(`unit_${idx}`).value = comp.demo.unit;
+    document.getElementById(`val_${idx}`).value = comp.demo.val;
+    document.getElementById(`u_${idx}`).value = comp.demo.u;
+    document.getElementById(`m1_${idx}`).value = comp.demo.m1;
+    document.getElementById(`m2_${idx}`).value = comp.demo.m2;
   });
   recalc();
 }
 
-function clearFields() {
-  components.forEach((_, idx) => {
-    ['pas_', 'unc_', 'm1_', 'm2_'].forEach(p => document.getElementById(`${p}${idx}`).value = '');
+function clearAll() {
+  document.getElementById('passportNo').value = '';
+  document.getElementById('sampleVol').value = '';
+  document.getElementById('operatorName').value = '';
+  COMPONENTS.forEach((_, idx) => {
+    document.getElementById(`val_${idx}`).value = '';
+    document.getElementById(`u_${idx}`).value = '';
+    document.getElementById(`m1_${idx}`).value = '';
+    document.getElementById(`m2_${idx}`).value = '';
   });
   recalc();
 }
 
-renderRows();
+buildRows();
 loadDemo();
 </script>
 </body>
