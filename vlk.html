@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сводный журнал ВЛК 2027 г. — Интерактивный веб-прототип</title>
+<style>
+  :root {
+    --primary: #1a56db;
+    --primary-dark: #1e40af;
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --border: #d1d9e6;
+    --header-bg: #dbe7f8;
+    --input-bg: #fffdf0;
+    --input-border: #d4b857;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --ok-bg: #dcfce7;
+    --ok-text: #166534;
+    --bad-bg: #fee2e2;
+    --bad-text: #991b1b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 16px;
+    line-height: 1.35;
+  }
+  .container {
+    max-width: 1580px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    padding: 20px 22px;
+    border: 1px solid #e5e9f0;
+  }
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .title-block h1 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 4px;
+  }
+  .title-block p {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .demo-badge {
+    background: #eef6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 9px 15px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover { background: #eef2ff; border-color: #93c5fd; }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+    box-shadow: 0 2px 8px rgba(26,86,219,0.25);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .nd-box {
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+    border-top: 1px solid #e2e8f0;
+    border-right: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    color: #334155;
+    margin-bottom: 14px;
+  }
+  .nd-box strong { color: #0f172a; }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    text-align: center;
+  }
+  th {
+    background: var(--header-bg);
+    color: #1e293b;
+    font-weight: 600;
+    padding: 7px 6px;
+    border: 1px solid #b8c7de;
+    vertical-align: middle;
+    line-height: 1.25;
+  }
+  td {
+    padding: 6px 5px;
+    border: 1px solid var(--border);
+    vertical-align: middle;
+    background: #fff;
+  }
+  tr.block-alt td { background: #f8fafc; }
+  tr.block-end td { border-bottom: 2px solid #94a3b8; }
+  .cell-input {
+    width: 100%;
+    min-width: 58px;
+    padding: 4px 5px;
+    border: 1px solid var(--input-border);
+    background: var(--input-bg);
+    border-radius: 4px;
+    text-align: center;
+    font-size: 12.5px;
+    font-family: inherit;
+    color: #111827;
+    font-weight: 500;
+  }
+  .cell-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(26,86,219,0.18);
+  }
+  .cell-select {
+    width: 100%;
+    min-width: 66px;
+    padding: 4px 3px;
+    border: 1px solid var(--input-border);
+    background: var(--input-bg);
+    border-radius: 4px;
+    font-size: 12px;
+    color: #111827;
+    cursor: pointer;
+  }
+  .calc-blue {
+    background: #eff6ff !important;
+    color: #1d4ed8;
+    font-weight: 700;
+  }
+  .calc-bold { font-weight: 700; color: #0f172a; }
+  .status-pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .status-ok { background: var(--ok-bg); color: var(--ok-text); }
+  .status-bad { background: var(--bad-bg); color: var(--bad-text); }
+
+  /* Компактные стили специально для широкой 4-й вкладки H2S (20 столбцов с Исполнителем) */
+  .table-h2s { font-size: 11px; }
+  .table-h2s th {
+    padding: 5px 3px;
+    font-size: 10.5px;
+    line-height: 1.15;
+  }
+  .table-h2s td {
+    padding: 4px 2.5px;
+    font-size: 11px;
+  }
+  .table-h2s .cell-input {
+    min-width: 44px;
+    padding: 3px 2px;
+    font-size: 11px;
+  }
+  .table-h2s .cell-select {
+    min-width: 54px;
+    padding: 3px 1px;
+    font-size: 10.5px;
+  }
+  .table-h2s .status-pill {
+    padding: 2px 5px;
+    font-size: 10.5px;
+  }
+  .exec-col {
+    white-space: nowrap;
+    font-size: 11px;
+    padding: 4px 4px !important;
+  }
+
+  .bottom-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .legend {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .legend-box {
+    width: 14px;
+    height: 14px;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 3px;
+    display: inline-block;
+  }
+  .actions { display: flex; gap: 10px; }
+  .btn {
+    padding: 8px 14px;
+    border-radius: 7px;
+    border: none;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .btn:hover { opacity: 0.92; }
+  .btn-reset { background: #2563eb; color: #fff; }
+  .btn-print { background: #0d9488; color: #fff; }
+
+  @media print {
+    @page { size: A4 landscape; margin: 7mm; }
+    body { background: #fff; padding: 0; }
+    .container { box-shadow: none; border: none; padding: 0; max-width: 100%; }
+    .tabs, .actions { display: none !important; }
+    .table-wrap { overflow: visible; border: none; }
+    table { width: 100% !important; font-size: 9px !important; }
+    th, td { padding: 3px 2px !important; font-size: 9px !important; }
+    .cell-input, .cell-select { border: none; background: transparent; padding: 0; font-size: 9px !important; min-width: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top-bar">
+    <div class="title-block">
+      <h1>Сводный журнал ВЛК 2027 г. — Интерактивный веб-прототип</h1>
+      <p>ООО «НефтеХимЛаб» • Испытательная лаборатория нефти • Автоматизация контроля точности и повторяемости по ГОСТ</p>
+    </div>
+    <div class="demo-badge">ДЕМО-ВЕРСИЯ • ПОРТФОЛИО</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('hos', this)">1. ХОС (ГОСТ Р 52247-2021)</button>
+    <button class="tab-btn" onclick="switchTab('water', this)">2. Масс. доля воды (ГОСТ 2477-2014)</button>
+    <button class="tab-btn" onclick="switchTab('dens', this)">3. Плотность при 20°С (ГОСТ 3900)</button>
+    <button class="tab-btn" onclick="switchTab('h2s', this)">4. Сероводород и меркаптаны (ГОСТ Р 50802-2021)</button>
+  </div>
+
+  <!-- ВКЛАДКА 1: ХОС -->
+  <div id="tab-hos" class="tab-panel active">
+    <div class="nd-box">
+      <strong>НД:</strong> ГОСТ Р 52247-2021 (Метод В, диапазон 2–50 млн⁻¹) и РА 15.000.000РЭ Приложение А (нафта, 1–10 млн⁻¹).<br>
+      <strong>Формулы прецизионности:</strong> В нефти: r = 0,643·Хср<sup>0,44</sup>, R = 1,235·Хср<sup>0,44</sup>; в нафте: r = 0,6, R = 0,8. Критическая разность: CD = 1/√2 · √(R² − r²/2 + ΔСО²), где ΔСО = C · δ / 100.
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th rowspan="2">Дата</th>
+            <th rowspan="2">Шифр ОК</th>
+            <th rowspan="2">Шифр СО</th>
+            <th rowspan="2">Среда</th>
+            <th rowspan="2">Аттест. знач.<br>СО, С (ppm)</th>
+            <th rowspan="2">Погрешн.<br>СО, ±δ, %</th>
+            <th colspan="3">Результат контр. измерения, ppm</th>
+            <th rowspan="2">Кк =<br>|Хср − C|</th>
+            <th rowspan="2">r</th>
+            <th rowspan="2">R</th>
+            <th rowspan="2">Критич.<br>разница CD</th>
+            <th rowspan="2">Норм.<br>Δл</th>
+            <th rowspan="2">Заключение<br>(Кк ≤ CD)</th>
+            <th rowspan="2">Исполнитель</th>
+          </tr>
+          <tr>
+            <th>Х1</th>
+            <th>Х2</th>
+            <th>Хср</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-hos"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ВКЛАДКА 2: ВОДА -->
+  <div id="tab-water" class="tab-panel">
+    <div class="nd-box">
+      <strong>НД:</strong> ГОСТ 2477-2014. Нефть и нефтепродукты. Метод определения содержания воды (% масс.).<br>
+      <strong>Формулы прецизионности:</strong> При Хср ≤ 1,0%: r = 0,10, R = 0,20; при Хср &gt; 1,0%: r = 0,02·Хср, R = 0,10·Хср. Критическая разность: CD = 1/√2 · √(R² − r²/2 + ΔСО²).
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th rowspan="2">Дата</th>
+            <th rowspan="2">Шифр ОК</th>
+            <th rowspan="2">Шифр СО</th>
+            <th rowspan="2">Аттест. знач.<br>СО, С (%)</th>
+            <th rowspan="2">Погрешн.<br>СО, ±δ, %</th>
+            <th colspan="3">Результат контр. измерения, %</th>
+            <th rowspan="2">Кк =<br>|Хср − C|</th>
+            <th rowspan="2">r</th>
+            <th rowspan="2">R</th>
+            <th rowspan="2">Критич.<br>разница CD</th>
+            <th rowspan="2">Норм.<br>Δл</th>
+            <th rowspan="2">Заключение<br>(Кк ≤ CD)</th>
+            <th rowspan="2">Исполнитель</th>
+          </tr>
+          <tr>
+            <th>Х1</th>
+            <th>Х2</th>
+            <th>Хср</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-water"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ВКЛАДКА 3: ПЛОТНОСТЬ -->
+  <div id="tab-dens" class="tab-panel">
+    <div class="nd-box">
+      <strong>НД:</strong> ГОСТ 3900-2022. Нефть и нефтепродукты. Методы определения плотности (при 20 °C, кг/м³, диапазон 840–910 кг/м³).<br>
+      <strong>Нормативы прецизионности:</strong> Повторяемость r = 0,6 кг/м³, воспроизводимость R = 1,5 кг/м³. Критическая разность: CD = 1/√2 · √(R² − r²/2) = 1,02 кг/м³.
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th rowspan="2">Дата</th>
+            <th rowspan="2">Шифр ОК</th>
+            <th rowspan="2">Шифр СО</th>
+            <th rowspan="2">Аттест. знач.<br>СО, С (кг/м³)</th>
+            <th colspan="3">Результат контр. измерения, кг/м³</th>
+            <th rowspan="2">Кк =<br>|Хср − C|</th>
+            <th rowspan="2">r</th>
+            <th rowspan="2">R</th>
+            <th rowspan="2">Критич.<br>разница CD</th>
+            <th rowspan="2">Норм.<br>Δл</th>
+            <th rowspan="2">Заключение<br>(Кк ≤ CD)</th>
+            <th rowspan="2">Исполнитель</th>
+          </tr>
+          <tr>
+            <th>Х1</th>
+            <th>Х2</th>
+            <th>Хср</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-dens"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ВКЛАДКА 4: СЕРОВОДОРОД -->
+  <div id="tab-h2s" class="tab-panel">
+    <div class="nd-box">
+      <strong>НД:</strong> ГОСТ Р 50802-2021 (расчёт от концентрации с хроматографа в мг/м³, перевод по коэффициентам k при 20 °C и 101,3 кПа: H₂S = 1,417; CH₃SH = 2,000; C₂H₅SH = 2,583).<br>
+      <strong>Универсальный ввод паспорта ПГС:</strong> значение и расширенная неопределённость U вводятся в единицах паспорта (% об., мг/м³ или ppm) и автоматически приводятся к ppm. CD = 1/√2 · √(R² − r²/2 + U<sub>ppm</sub>²).
+    </div>
+    <div class="table-wrap">
+      <table class="table-h2s">
+        <thead>
+          <tr>
+            <th rowspan="2">Дата</th>
+            <th rowspan="2">Шифр<br>ОК</th>
+            <th rowspan="2">Шифр СО<br>(№ баллона)</th>
+            <th rowspan="2">Комп.</th>
+            <th colspan="4">Паспорт СО (ПГС)</th>
+            <th colspan="2">Хроматограф, мг/м³</th>
+            <th colspan="2">Пересчёт, ppm</th>
+            <th rowspan="2">Хср,<br>ppm</th>
+            <th rowspan="2">Кк =<br>|Хср−C|</th>
+            <th rowspan="2">|C1−C2|</th>
+            <th rowspan="2">Норм.<br>r</th>
+            <th rowspan="2">Повт.<br>(≤ r)</th>
+            <th rowspan="2">CD,<br>ppm</th>
+            <th rowspan="2">Точность<br>(Кк ≤ CD)</th>
+            <th rowspan="2">Исполнитель</th>
+          </tr>
+          <tr>
+            <th>Знач.</th>
+            <th>Ед. изм.</th>
+            <th>Неопр. U</th>
+            <th>C,<br>ppm</th>
+            <th>Изм. 1</th>
+            <th>Изм. 2</th>
+            <th>C1</th>
+            <th>C2</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-h2s"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="legend">
+      <span class="legend-box"></span>
+      <span>Жёлтые ячейки доступны для редактирования — попробуйте изменить цифры или единицы измерения, чтобы проверить пересчёт формул.</span>
+    </div>
+    <div class="actions">
+      <button class="btn btn-reset" onclick="resetDemo()">Сбросить к демо-примеру</button>
+      <button class="btn btn-print" onclick="window.print()">Печать / PDF</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const HOS_INIT = [
+  { date: "11.01.2027", ok: "ОК-01/27", so: "ХО-1/04.25", exec: "Иванов И.И.", rows: [
+    { env: "В нефти", c: 1.38, d: 10, x1: 1.3, x2: 1.4 },
+    { env: "В нафте", c: 3.24, d: 9,  x1: 3.2, x2: 3.3 }
+  ]},
+  { date: "13.01.2027", ok: "ОК-02/27", so: "ХО-1/01.23", exec: "Петрова А.С.", rows: [
+    { env: "В нефти", c: 2.9,  d: 10, x1: 2.8, x2: 3.0 },
+    { env: "В нафте", c: 6.2,  d: 10, x1: 5.9, x2: 6.4 }
+  ]},
+  { date: "15.01.2027", ok: "ОК-03/27", so: "ХО-1/04.25", exec: "Сидоров В.К.", rows: [
+    { env: "В нефти", c: 1.38, d: 10, x1: 1.3, x2: 1.2 },
+    { env: "В нафте", c: 3.24, d: 9,  x1: 4.6, x2: 4.8 }
+  ]}
+];
+
+const WATER_INIT = [
+  { date: "11.01.2027", ok: "ОК-01/27", so: "ГСО 7928-2001 №301", c: 0.5, d: 4, x1: 0.52, x2: 0.54, exec: "Иванов И.И." },
+  { date: "13.01.2027", ok: "ОК-02/27", so: "ГСО 7930-2001 №302", c: 2.0, d: 3, x1: 2.05, x2: 2.07, exec: "Петрова А.С." },
+  { date: "15.01.2027", ok: "ОК-03/27", so: "ГСО 7930-2001 №303", c: 5.0, d: 2, x1: 5.6,  x2: 5.7,  exec: "Сидоров В.К." }
+];
+
+const DENS_INIT = [
+  { date: "11.01.2027", ok: "ОК-01/27", so: "ГСО 8620-2004 №101", c: 866.9, x1: 867.0, x2: 867.2, exec: "Иванов И.И." },
+  { date: "13.01.2027", ok: "ОК-02/27", so: "ГСО 8620-2004 №102", c: 825.4, x1: 825.9, x2: 826.1, exec: "Петрова А.С." },
+  { date: "15.01.2027", ok: "ОК-03/27", so: "ГСО 8620-2004 №101", c: 866.9, x1: 868.6, x2: 868.4, exec: "Сидоров В.К." }
+];
+
+const H2S_INIT = [
+  { date: "12.01.2027", ok: "ОК-01/27", so: "ПГС б.№ 4521", exec: "Иванов И.И.", rows: [
+    { comp: "H₂S",    k: 1.417, val: 0.0004, unit: "% об.", u: 0.00003, m1: 6.52,  m2: 5.67 },
+    { comp: "CH₃SH",  k: 2.000, val: 0.0006, unit: "% об.", u: 0.00004, m1: 12.2,  m2: 11.0 },
+    { comp: "C₂H₅SH", k: 2.583, val: 0.0008, unit: "% об.", u: 0.00005, m1: 22.47, m2: 20.92 }
+  ]},
+  { date: "15.01.2027", ok: "ОК-02/27", so: "ПГС б.№ 4538", exec: "Петрова А.С.", rows: [
+    { comp: "H₂S",    k: 1.417, val: 10, unit: "мг/м³", u: 1,   m1: 10.77, m2: 9.92 },
+    { comp: "CH₃SH",  k: 2.000, val: 15, unit: "мг/м³", u: 1.5, m1: 16.4,  m2: 15.2 },
+    { comp: "C₂H₅SH", k: 2.583, val: 25, unit: "мг/м³", u: 2.5, m1: 24.8,  m2: 23.25 }
+  ]},
+  { date: "18.01.2027", ok: "ОК-03/27", so: "ПГС б.№ 4555", exec: "Сидоров В.К.", rows: [
+    { comp: "H₂S",    k: 1.417, val: 15, unit: "ppm", u: 0.8, m1: 23.1, m2: 21.68 },
+    { comp: "CH₃SH",  k: 2.000, val: 20, unit: "ppm", u: 1,   m1: 39.2, m2: 37.2 },
+    { comp: "C₂H₅SH", k: 2.583, val: 25, unit: "ppm", u: 1.2, m1: 45.2, m2: 42.62 }
+  ]}
+];
+
+let hosData, waterData, densData, h2sData;
+
+function rnd(v, d = 6) {
+  return Math.round(v * Math.pow(10, d)) / Math.pow(10, d);
+}
+function fmt(v, d = 2) {
+  if (v === null || isNaN(v)) return "";
+  return v.toFixed(d);
+}
+function pill(ok) {
+  return ok
+    ? '<span class="status-pill status-ok">уд</span>'
+    : '<span class="status-pill status-bad">неуд</span>';
+}
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+}
+
+function renderHos() {
+  const tb = document.getElementById('tbody-hos');
+  tb.innerHTML = '';
+  hosData.forEach((blk, bi) => {
+    blk.rows.forEach((row, ri) => {
+      const tr = document.createElement('tr');
+      if (bi % 2 === 1) tr.classList.add('block-alt');
+      if (ri === blk.rows.length - 1) tr.classList.add('block-end');
+
+      const xsr = (row.x1 + row.x2) / 2;
+      const kk = Math.abs(xsr - row.c);
+      const isOil = row.env === "В нефти";
+      const r = isOil ? 0.643 * Math.pow(xsr, 0.44) : 0.6;
+      const R = isOil ? 1.235 * Math.pow(xsr, 0.44) : 0.8;
+      const dco = row.c * row.d / 100;
+      const cd = (1 / Math.sqrt(2)) * Math.sqrt(R*R - (r*r)/2 + dco*dco);
+      const dl = R * (1.96 / 2.77) * 0.84;
+      const ok = rnd(kk) <= rnd(cd);
+
+      let html = '';
+      if (ri === 0) {
+        html += `<td rowspan="2">${blk.date}</td><td rowspan="2">${blk.ok}</td><td rowspan="2">${blk.so}</td>`;
+      }
+      html += `
+        <td><strong>${row.env}</strong></td>
+        <td><input class="cell-input" type="number" step="0.01" value="${row.c}" onchange="updateHos(${bi},${ri},'c',this.value)"></td>
+        <td><input class="cell-input" type="number" step="0.1" value="${row.d}" onchange="updateHos(${bi},${ri},'d',this.value)"></td>
+        <td><input class="cell-input" type="number" step="0.01" value="${row.x1}" onchange="updateHos(${bi},${ri},'x1',this.value)"></td>
+        <td><input class="cell-input" type="number" step="0.01" value="${row.x2}" onchange="updateHos(${bi},${ri},'x2',this.value)"></td>
+        <td class="calc-blue">${fmt(xsr, 2)}</td>
+        <td class="calc-bold">${fmt(kk, 2)}</td>
+        <td>${fmt(r, 2)}</td>
+        <td>${fmt(R, 2)}</td>
+        <td class="calc-bold">${fmt(cd, 2)}</td>
+        <td>${fmt(dl, 2)}</td>
+        <td>${pill(ok)}</td>
+      `;
+      if (ri === 0) {
+        html += `<td rowspan="2">${blk.exec}</td>`;
+      }
+      tr.innerHTML = html;
+      tb.appendChild(tr);
+    });
+  });
+}
+
+function updateHos(bi, ri, field, val) {
+  const num = parseFloat(val);
+  if (!isNaN(num)) { hosData[bi].rows[ri][field] = num; renderHos(); }
+}
+
+function renderWater() {
+  const tb = document.getElementById('tbody-water');
+  tb.innerHTML = '';
+  waterData.forEach((row, i) => {
+    const tr = document.createElement('tr');
+    if (i % 2 === 1) tr.classList.add('block-alt');
+    const xsr = (row.x1 + row.x2) / 2;
+    const kk = Math.abs(xsr - row.c);
+    const r = xsr <= 1.0 ? 0.1 : 0.02 * xsr;
+    const R = xsr <= 1.0 ? 0.2 : 0.10 * xsr;
+    const dco = row.c * row.d / 100;
+    const cd = (1 / Math.sqrt(2)) * Math.sqrt(R*R - (r*r)/2 + dco*dco);
+    const dl = R * (1.96 / 2.77) * 0.84;
+    const ok = rnd(kk) <= rnd(cd);
+
+    tr.innerHTML = `
+      <td>${row.date}</td>
+      <td>${row.ok}</td>
+      <td>${row.so}</td>
+      <td><input class="cell-input" type="number" step="0.01" value="${row.c}" onchange="updateWater(${i},'c',this.value)"></td>
+      <td><input class="cell-input" type="number" step="0.1" value="${row.d}" onchange="updateWater(${i},'d',this.value)"></td>
+      <td><input class="cell-input" type="number" step="0.01" value="${row.x1}" onchange="updateWater(${i},'x1',this.value)"></td>
+      <td><input class="cell-input" type="number" step="0.01" value="${row.x2}" onchange="updateWater(${i},'x2',this.value)"></td>
+      <td class="calc-blue">${fmt(xsr, 2)}</td>
+      <td class="calc-bold">${fmt(kk, 2)}</td>
+      <td>${fmt(r, 3)}</td>
+      <td>${fmt(R, 2)}</td>
+      <td class="calc-bold">${fmt(cd, 2)}</td>
+      <td>${fmt(dl, 2)}</td>
+      <td>${pill(ok)}</td>
+      <td>${row.exec}</td>
+    `;
+    tb.appendChild(tr);
+  });
+}
+
+function updateWater(i, field, val) {
+  const num = parseFloat(val);
+  if (!isNaN(num)) { waterData[i][field] = num; renderWater(); }
+}
+
+function renderDens() {
+  const tb = document.getElementById('tbody-dens');
+  tb.innerHTML = '';
+  densData.forEach((row, i) => {
+    const tr = document.createElement('tr');
+    if (i % 2 === 1) tr.classList.add('block-alt');
+    const xsr = rnd((row.x1 + row.x2) / 2, 1);
+    const kk = Math.abs(xsr - row.c);
+    const r = 0.6;
+    const R = 1.5;
+    const cd = (1 / Math.sqrt(2)) * Math.sqrt(R*R - (r*r)/2);
+    const dl = R * (1.96 / 2.77) * 0.84;
+    const ok = rnd(kk) <= rnd(cd);
+
+    tr.innerHTML = `
+      <td>${row.date}</td>
+      <td>${row.ok}</td>
+      <td>${row.so}</td>
+      <td><input class="cell-input" type="number" step="0.1" value="${row.c}" onchange="updateDens(${i},'c',this.value)"></td>
+      <td><input class="cell-input" type="number" step="0.1" value="${row.x1}" onchange="updateDens(${i},'x1',this.value)"></td>
+      <td><input class="cell-input" type="number" step="0.1" value="${row.x2}" onchange="updateDens(${i},'x2',this.value)"></td>
+      <td class="calc-blue">${fmt(xsr, 1)}</td>
+      <td class="calc-bold">${fmt(kk, 1)}</td>
+      <td>${fmt(r, 1)}</td>
+      <td>${fmt(R, 1)}</td>
+      <td class="calc-bold">${fmt(cd, 2)}</td>
+      <td>${fmt(dl, 2)}</td>
+      <td>${pill(ok)}</td>
+      <td>${row.exec}</td>
+    `;
+    tb.appendChild(tr);
+  });
+}
+
+function updateDens(i, field, val) {
+  const num = parseFloat(val);
+  if (!isNaN(num)) { densData[i][field] = num; renderDens(); }
+}
+
+function toPpm(val, unit, k) {
+  if (unit === "% об.") return val * 10000;
+  if (unit === "мг/м³") return val / k;
+  return val;
+}
+
+function getH2sLimits(xsr) {
+  if (xsr <= 3)  return { r: 1.0, R: 1.5 };
+  if (xsr <= 10) return { r: 1.5, R: 3.0 };
+  if (xsr <= 30) return { r: 3.0, R: 6.0 };
+  return { r: 5.0, R: 11.0 };
+}
+
+function renderH2s() {
+  const tb = document.getElementById('tbody-h2s');
+  tb.innerHTML = '';
+  h2sData.forEach((blk, bi) => {
+    blk.rows.forEach((row, ri) => {
+      const tr = document.createElement('tr');
+      if (bi % 2 === 1) tr.classList.add('block-alt');
+      if (ri === blk.rows.length - 1) tr.classList.add('block-end');
+
+      const cPpm = toPpm(row.val, row.unit, row.k);
+      const uPpm = toPpm(row.u, row.unit, row.k);
+      const c1 = row.m1 / row.k;
+      const c2 = row.m2 / row.k;
+      const xsr = (c1 + c2) / 2;
+      const kk = Math.abs(xsr - cPpm);
+      const diff = Math.abs(c1 - c2);
+      const lim = getH2sLimits(xsr);
+      const cd = (1 / Math.sqrt(2)) * Math.sqrt(lim.R*lim.R - (lim.r*lim.r)/2 + uPpm*uPpm);
+      const okRep = rnd(diff) <= rnd(lim.r);
+      const okAcc = rnd(kk) <= rnd(cd);
+
+      let html = '';
+      if (ri === 0) {
+        html += `<td rowspan="3">${blk.date}</td><td rowspan="3">${blk.ok}</td><td rowspan="3">${blk.so}</td>`;
+      }
+      html += `
+        <td><strong>${row.comp}</strong></td>
+        <td><input class="cell-input" type="number" step="any" value="${row.val}" onchange="updateH2s(${bi},${ri},'val',this.value)"></td>
+        <td>
+          <select class="cell-select" onchange="updateH2sUnit(${bi},${ri},this.value)">
+            <option value="% об." ${row.unit==='% об.'?'selected':''}>% об.</option>
+            <option value="мг/м³" ${row.unit==='мг/м³'?'selected':''}>мг/м³</option>
+            <option value="ppm" ${row.unit==='ppm'?'selected':''}>ppm</option>
+          </select>
+        </td>
+        <td><input class="cell-input" type="number" step="any" value="${row.u}" onchange="updateH2s(${bi},${ri},'u',this.value)"></td>
+        <td class="calc-blue">${fmt(cPpm, 2)}</td>
+        <td><input class="cell-input" type="number" step="0.0001" value="${row.m1}" onchange="updateH2s(${bi},${ri},'m1',this.value)"></td>
+        <td><input class="cell-input" type="number" step="0.0001" value="${row.m2}" onchange="updateH2s(${bi},${ri},'m2',this.value)"></td>
+        <td>${fmt(c1, 2)}</td>
+        <td>${fmt(c2, 2)}</td>
+        <td class="calc-bold">${fmt(xsr, 2)}</td>
+        <td>${fmt(kk, 2)}</td>
+        <td>${fmt(diff, 2)}</td>
+        <td>${fmt(lim.r, 1)}</td>
+        <td>${pill(okRep)}</td>
+        <td>${fmt(cd, 2)}</td>
+        <td>${pill(okAcc)}</td>
+      `;
+      if (ri === 0) {
+        html += `<td rowspan="3" class="exec-col">${blk.exec}</td>`;
+      }
+      tr.innerHTML = html;
+      tb.appendChild(tr);
+    });
+  });
+}
+
+function updateH2s(bi, ri, field, val) {
+  const num = parseFloat(val);
+  if (!isNaN(num)) { h2sData[bi].rows[ri][field] = num; renderH2s(); }
+}
+function updateH2sUnit(bi, ri, unit) {
+  h2sData[bi].rows[ri].unit = unit;
+  renderH2s();
+}
+
+function resetDemo() {
+  hosData = JSON.parse(JSON.stringify(HOS_INIT));
+  waterData = JSON.parse(JSON.stringify(WATER_INIT));
+  densData = JSON.parse(JSON.stringify(DENS_INIT));
+  h2sData = JSON.parse(JSON.stringify(H2S_INIT));
+  renderHos();
+  renderWater();
+  renderDens();
+  renderH2s();
+}
+
+resetDemo();
+</script>
+</body>
+</html>
