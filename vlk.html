@@ -6,31 +6,31 @@
 <title>Сводный журнал ВЛК 2027 г. — Интерактивный веб-прототип</title>
 <style>
   :root {
-    --primary: #1F4E78;
-    --primary-light: #2E75B6;
-    --accent: #00B050;
-    --bg: #F4F7FA;
-    --card: #FFFFFF;
-    --border: #D1D9E6;
-    --text: #1E293B;
-    --muted: #64748B;
-    --input-bg: #FFFBEB;
-    --input-border: #F59E0B;
-    --ok-bg: #DCFCE7;
+    --bg: #f3f6fa;
+    --card: #ffffff;
+    --primary: #1b365d;
+    --accent: #0066cc;
+    --border: #d0d7de;
+    --input-bg: #fffdf0;
+    --input-border: #e6c86e;
+    --calc-bg: #f0f6ff;
+    --ok-bg: #dcfce7;
     --ok-text: #166534;
-    --bad-bg: #FEE2E2;
-    --bad-text: #991B1B;
+    --fail-bg: #fee2e2;
+    --fail-text: #991b1b;
+    --text: #1f2328;
+    --muted: #59636e;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { box-sizing: border-box; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    margin: 0;
+    padding: 18px;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
-    padding: 16px;
-    line-height: 1.4;
   }
   .container {
-    max-width: 1560px;
+    max-width: 1580px;
     margin: 0 auto;
     background: var(--card);
     border-radius: 12px;
@@ -38,153 +38,167 @@
     padding: 20px 24px;
     border: 1px solid var(--border);
   }
-  .top-nav {
+  .top-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 10px;
   }
   .back-btn {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     padding: 6px 12px;
-    background: #F1F5F9;
-    color: var(--primary);
-    text-decoration: none;
+    background: #f0f6ff;
+    color: #0052a3;
+    border: 1px solid #bfdbfe;
     border-radius: 6px;
+    text-decoration: none;
     font-size: 13px;
     font-weight: 600;
-    border: 1px solid var(--border);
-    transition: all 0.15s;
   }
-  .back-btn:hover { background: #E2E8F0; }
+  .back-btn:hover { background: #e0edff; }
   .demo-badge {
-    background: #FEF3C7;
-    color: #92400E;
-    border: 1px solid #F59E0B;
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #f59e0b;
     padding: 4px 12px;
     border-radius: 6px;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.4px;
   }
-  .header {
-    border-bottom: 2px solid var(--primary);
-    padding-bottom: 12px;
-    margin-bottom: 14px;
-  }
-  .header h1 {
-    font-size: 20px;
+  .header-title h1 {
+    margin: 0 0 4px 0;
+    font-size: 21px;
     color: var(--primary);
-    margin-bottom: 3px;
   }
-  .header p {
+  .header-title p {
+    margin: 0 0 14px 0;
     font-size: 13px;
     color: var(--muted);
   }
   .tabs {
     display: flex;
-    flex-wrap: wrap;
     gap: 8px;
+    flex-wrap: wrap;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 10px;
     margin-bottom: 14px;
   }
   .tab-btn {
     padding: 9px 16px;
     border: 1px solid var(--border);
-    background: #F8FAFC;
+    background: #f8fafc;
     color: var(--text);
     border-radius: 8px;
-    font-size: 13px;
-    font-weight: 600;
     cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 600;
     transition: all 0.15s;
   }
-  .tab-btn:hover { background: #E2E8F0; }
+  .tab-btn:hover { background: #eef4fc; border-color: #93c5fd; }
   .tab-btn.active {
-    background: var(--primary);
-    color: #FFFFFF;
-    border-color: var(--primary);
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+    box-shadow: 0 2px 6px rgba(0,102,204,0.25);
   }
-  .info-bar {
-    background: #EFF6FF;
-    border-left: 4px solid var(--primary-light);
-    padding: 9px 14px;
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .norm-box {
+    background: #f8fafc;
+    border-left: 4px solid var(--accent);
+    border-top: 1px solid #e2e8f0;
+    border-right: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 10px 14px;
     border-radius: 6px;
-    font-size: 12px;
-    color: #1E3A8A;
+    font-size: 12.5px;
     margin-bottom: 14px;
+    line-height: 1.5;
   }
-  .tab-content { display: none; }
-  .tab-content.active { display: block; }
-  .table-wrap { overflow-x: auto; }
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 12px;
+    font-size: 12.5px;
   }
   th {
     background: var(--primary);
-    color: #FFFFFF;
+    color: #ffffff;
     font-weight: 600;
-    padding: 7px 5px;
-    border: 1px solid #163A5C;
+    padding: 8px 6px;
+    border: 1px solid #2c4a75;
     text-align: center;
     line-height: 1.25;
   }
-  th.sub { background: #2E75B6; font-size: 11px; }
+  th.sub { background: #26487a; font-size: 11.5px; }
   td {
     border: 1px solid var(--border);
-    padding: 5px 4px;
+    padding: 6px 5px;
     text-align: center;
     vertical-align: middle;
   }
-  tr.zebra { background: #F8FAFC; }
+  tr.block-even td { background-color: #ffffff; }
+  tr.block-odd td { background-color: #f8fafc; }
+  tr.block-end td { border-bottom: 2px solid #94a3b8; }
+  td.calc {
+    background-color: var(--calc-bg) !important;
+    font-weight: 600;
+    color: #0f294a;
+  }
   input[type="number"], select {
     width: 100%;
-    padding: 4px 3px;
+    padding: 4px 5px;
     border: 1px solid var(--input-border);
     background: var(--input-bg);
     border-radius: 4px;
+    font-size: 12.5px;
     text-align: center;
-    font-size: 12px;
-    font-weight: 600;
-    color: #0F172A;
+    font-family: inherit;
+    color: #111827;
   }
   input[type="number"]:focus, select:focus {
     outline: none;
-    border-color: var(--primary);
-    box-shadow: 0 0 0 2px rgba(31,78,120,0.15);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(0,102,204,0.18);
   }
-  .calc { font-weight: 600; color: #0F172A; }
-  .highlight { background: #F0F9FF; font-weight: 700; color: var(--primary); }
-  .status {
+  .badge-ok {
     display: inline-block;
-    padding: 3px 8px;
+    padding: 2px 8px;
     border-radius: 4px;
+    background: var(--ok-bg);
+    color: var(--ok-text);
     font-weight: 700;
-    font-size: 11px;
+    font-size: 12px;
   }
-  .status.ok { background: var(--ok-bg); color: var(--ok-text); }
-  .status.bad { background: var(--bad-bg); color: var(--bad-text); }
+  .badge-fail {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--fail-bg);
+    color: var(--fail-text);
+    font-weight: 700;
+    font-size: 12px;
+  }
   .footer-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    margin-top: 14px;
     flex-wrap: wrap;
     gap: 10px;
-    margin-top: 14px;
-    padding-top: 12px;
-    border-top: 1px solid var(--border);
   }
   .legend {
-    font-size: 12px;
-    color: var(--muted);
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--muted);
   }
-  .legend-box {
+  .legend-swatch {
     width: 14px;
     height: 14px;
     background: var(--input-bg);
@@ -192,509 +206,462 @@
     border-radius: 3px;
     display: inline-block;
   }
-  .actions { display: flex; gap: 8px; }
+  .actions { display: flex; gap: 10px; }
   .btn {
     padding: 8px 14px;
-    border: none;
     border-radius: 6px;
-    font-size: 12px;
+    border: none;
+    font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-    color: #FFFFFF;
   }
-  .btn-reset { background: #3B82F6; }
-  .btn-print { background: var(--accent); }
-  .btn:hover { opacity: 0.92; }
+  .btn-reset { background: #2563eb; color: #fff; }
+  .btn-reset:hover { background: #1d4ed8; }
+  .btn-print { background: #0d9488; color: #fff; }
+  .btn-print:hover { background: #0f766e; }
 
-  #tab-h2s table { font-size: 11px; }
-  #tab-h2s th { padding: 5px 3px; font-size: 10.5px; }
-  #tab-h2s td { padding: 4px 2px; }
+  #tab-h2s table { font-size: 11.5px; }
+  #tab-h2s th { padding: 6px 3px; font-size: 11px; }
+  #tab-h2s td { padding: 4px 3px; }
   #tab-h2s input[type="number"], #tab-h2s select {
     padding: 3px 2px;
-    font-size: 11px;
+    font-size: 11.5px;
   }
 
   @media print {
-    @page { size: A4 landscape; margin: 8mm; }
-    body { background: #FFFFFF; padding: 0; }
+    @page { size: A4 landscape; margin: 7mm; }
+    body { background: #fff; padding: 0; }
     .container { box-shadow: none; border: none; padding: 0; max-width: 100%; }
-    .top-nav .back-btn, .tabs, .actions { display: none !important; }
-    table { font-size: 9px; }
-    th, td { padding: 3px 2px; }
-    input, select { border: none; background: transparent; padding: 0; font-size: 9px; }
+    .tabs, .actions, .back-btn { display: none !important; }
+    input[type="number"], select { border: none; background: transparent; padding: 0; appearance: none; }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
   }
 </style>
 </head>
 <body>
 <div class="container">
-  <div class="top-nav">
+  <div class="top-bar">
     <a href="index.html" class="back-btn">← На главную портфолио</a>
-    <span class="demo-badge">ДЕМО-ВЕРСИЯ • ПОРТФОЛИО</span>
+    <div class="demo-badge">ДЕМО-ВЕРСИЯ • ПОРТФОЛИО</div>
   </div>
-
-  <div class="header">
+  <div class="header-title">
     <h1>Сводный журнал ВЛК 2027 г. — Интерактивный веб-прототип</h1>
     <p>ООО «НефтеХимЛаб» • Испытательная лаборатория нефти • Автоматизация контроля точности и повторяемости по ГОСТ</p>
   </div>
 
   <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('hos', this)">1. ХОС (ГОСТ Р 52247-2021)</button>
-    <button class="tab-btn" onclick="switchTab('water', this)">2. Масс. доля воды (ГОСТ 2477-2014)</button>
-    <button class="tab-btn" onclick="switchTab('dens', this)">3. Плотность при 20°С (ГОСТ 3900)</button>
-    <button class="tab-btn" onclick="switchTab('h2s', this)">4. Сероводород и меркаптаны (ГОСТ Р 50802-2021)</button>
+    <button class="tab-btn active" onclick="openTab('hos', this)">1. ХОС (ГОСТ Р 52247-2021)</button>
+    <button class="tab-btn" onclick="openTab('water', this)">2. Масс. доля воды (ГОСТ 2477-2014)</button>
+    <button class="tab-btn" onclick="openTab('dens', this)">3. Плотность при 20°С (ГОСТ 3900)</button>
+    <button class="tab-btn" onclick="openTab('h2s', this)">4. Сероводород и меркаптаны (ГОСТ Р 50802-2021)</button>
   </div>
 
-  <!-- TAB 1: ХОС -->
-  <div id="tab-hos" class="tab-content active">
-    <div class="info-bar">
-      <strong>НД:</strong> ГОСТ Р 52247-2021 (Метод В, диапазон 2–50 млн⁻¹) и РА 15.000.000РЭ Приложение А (нафта, 1–10 млн⁻¹).<br>
+  <!-- ВКЛАДКА 1: ХОС -->
+  <div id="tab-hos" class="tab-panel active">
+    <div class="norm-box">
+      <strong>НД:</strong> ГОСТ Р 52247-2021 (Метод В, диапазон 2–50 млн<sup>−1</sup>) и РА 15.000.000РЭ Приложение А (нафта, 1–10 млн<sup>−1</sup>).<br>
       <strong>Формулы прецизионности:</strong> В нефти: r = 0,643·Хср<sup>0,44</sup>, R = 1,235·Хср<sup>0,44</sup>; в нафте: r = 0,6, R = 0,8. Критическая разница: CD = 1/√2 · √(R² − r²/2 + ΔСО²), где ΔСО = C · δ / 100.
     </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th rowspan="2">Дата</th>
-            <th rowspan="2">Шифр ОК</th>
-            <th rowspan="2">Шифр СО</th>
-            <th rowspan="2">Среда</th>
-            <th rowspan="2">Аттест. знач.<br>СО, C (ppm)</th>
-            <th rowspan="2">Погрешн.<br>СО, ±δ, %</th>
-            <th colspan="2">Результат контр. измерения, ppm</th>
-            <th rowspan="2">Хср</th>
-            <th rowspan="2">Кк =<br>|Хср − C|</th>
-            <th rowspan="2">r</th>
-            <th rowspan="2">R</th>
-            <th rowspan="2">Критич.<br>разница CD</th>
-            <th rowspan="2">Норм.<br>Δл</th>
-            <th rowspan="2">Заключение<br>(Кк ≤ CD)</th>
-            <th rowspan="2">Исполнитель</th>
-          </tr>
-          <tr>
-            <th class="sub">Х1</th>
-            <th class="sub">Х2</th>
-          </tr>
-        </thead>
-        <tbody id="body-hos"></tbody>
-      </table>
-    </div>
+    <table>
+      <thead>
+        <tr>
+          <th rowspan="2">Дата</th>
+          <th rowspan="2">Шифр ОК</th>
+          <th rowspan="2">Шифр СО</th>
+          <th rowspan="2">Среда</th>
+          <th rowspan="2">Аттест. знач.<br>СО, С (ppm)</th>
+          <th rowspan="2">Погрешн.<br>СО, ±δ, %</th>
+          <th colspan="2">Результат контр. измерения, ppm</th>
+          <th rowspan="2">Хср</th>
+          <th rowspan="2">Кк =<br>|Хср − С|</th>
+          <th rowspan="2">r</th>
+          <th rowspan="2">R</th>
+          <th rowspan="2">Критич.<br>разница CD</th>
+          <th rowspan="2">Норм.<br>Δл</th>
+          <th rowspan="2">Заключение<br>(Кк ≤ CD)</th>
+          <th rowspan="2">Исполнитель</th>
+        </tr>
+        <tr>
+          <th class="sub">Х1</th>
+          <th class="sub">Х2</th>
+        </tr>
+      </thead>
+      <tbody id="tbody-hos"></tbody>
+    </table>
   </div>
 
-  <!-- TAB 2: ВОДА -->
-  <div id="tab-water" class="tab-content">
-    <div class="info-bar">
-      <strong>НД:</strong> ГОСТ 2477-2014 Нефть и нефтепродукты. Метод определения содержания воды (диапазон 0,03–10,00 % масс.).<br>
-      <strong>Автовыбор нормативов:</strong> при Хср ≤ 1,0% → r = 0,1%, R = 0,2%; при Хср > 1,0% → r = 0,02·Хср, R = 0,10·Хср. Критическая разница CD учитывает погрешность ГСО ±δ, %.
+  <!-- ВКЛАДКА 2: ВОДА -->
+  <div id="tab-water" class="tab-panel">
+    <div class="norm-box">
+      <strong>НД:</strong> ГОСТ 2477-2014 (Нефть и нефтепродукты. Метод определения содержания воды, 0,03–5,0 % масс.).<br>
+      <strong>Нормативы прецизионности:</strong> При Хср ≤ 1,0 %: r = 0,1 %, R = 0,2 %; при Хср &gt; 1,0 %: r = 0,02·Хср, R = 0,10·Хср. Критическая разница: CD = 1/√2 · √(R² − r²/2 + ΔСО²).
     </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th rowspan="2">Дата</th>
-            <th rowspan="2">Шифр ОК</th>
-            <th rowspan="2">Шифр СО</th>
-            <th rowspan="2">Аттест. знач.<br>СО, C (%)</th>
-            <th rowspan="2">Погрешн.<br>СО, ±δ, %</th>
-            <th colspan="2">Результат контр. измерения, %</th>
-            <th rowspan="2">Хср</th>
-            <th rowspan="2">Кк =<br>|Хср − C|</th>
-            <th rowspan="2">r</th>
-            <th rowspan="2">R</th>
-            <th rowspan="2">Критич.<br>разница CD</th>
-            <th rowspan="2">Норм.<br>Δл</th>
-            <th rowspan="2">Заключение<br>(Кк ≤ CD)</th>
-            <th rowspan="2">Исполнитель</th>
-          </tr>
-          <tr>
-            <th class="sub">Х1</th>
-            <th class="sub">Х2</th>
-          </tr>
-        </thead>
-        <tbody id="body-water"></tbody>
-      </table>
-    </div>
+    <table>
+      <thead>
+        <tr>
+          <th rowspan="2">Дата</th>
+          <th rowspan="2">Шифр ОК</th>
+          <th rowspan="2">Шифр СО</th>
+          <th rowspan="2">Аттест. знач.<br>СО, С (% масс.)</th>
+          <th rowspan="2">Погрешн.<br>СО, ±δ, %</th>
+          <th colspan="2">Результат контр. измерения, % масс.</th>
+          <th rowspan="2">Хср</th>
+          <th rowspan="2">Кк =<br>|Хср − С|</th>
+          <th rowspan="2">r</th>
+          <th rowspan="2">R</th>
+          <th rowspan="2">Критич.<br>разница CD</th>
+          <th rowspan="2">Норм.<br>Δл</th>
+          <th rowspan="2">Заключение<br>(Кк ≤ CD)</th>
+          <th rowspan="2">Исполнитель</th>
+        </tr>
+        <tr>
+          <th class="sub">Х1</th>
+          <th class="sub">Х2</th>
+        </tr>
+      </thead>
+      <tbody id="tbody-water"></tbody>
+    </table>
   </div>
 
-  <!-- TAB 3: ПЛОТНОСТЬ 20 -->
-  <div id="tab-dens" class="tab-content">
-    <div class="info-bar">
-      <strong>НД:</strong> ГОСТ 3900-2022 Нефть и нефтепродукты. Методы определения плотности (ареометр, 650–1070 кг/м³).<br>
-      <strong>Нормативы прецизионности:</strong> Повторяемость r = 0,6 кг/м³, воспроизводимость R = 1,5 кг/м³. Среднее значение Хср округляется до 0,1 кг/м³.
+  <!-- ВКЛАДКА 3: ПЛОТНОСТЬ -->
+  <div id="tab-dens" class="tab-panel">
+    <div class="norm-box">
+      <strong>НД:</strong> ГОСТ 3900-2022 (Нефть и нефтепродукты. Методы определения плотности, ареометрический метод при 20 °C).<br>
+      <strong>Нормативы прецизионности (прозрачные нефтепродукты / нефть):</strong> r = 0,6 кг/м³, R = 1,5 кг/м³. Критическая разница: CD = 1/√2 · √(R² − r²/2 + ΔСО²).
     </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th rowspan="2">Дата</th>
-            <th rowspan="2">Шифр ОК</th>
-            <th rowspan="2">Шифр СО</th>
-            <th rowspan="2">Аттест. знач.<br>СО, кг/м³</th>
-            <th rowspan="2">Погрешн.<br>СО, ±δ, %</th>
-            <th colspan="2">Результат контр. измерения, кг/м³</th>
-            <th rowspan="2">Хср</th>
-            <th rowspan="2">Кк =<br>|Хср − C|</th>
-            <th rowspan="2">r</th>
-            <th rowspan="2">R</th>
-            <th rowspan="2">Критич.<br>разница CD</th>
-            <th rowspan="2">Норм.<br>Δл</th>
-            <th rowspan="2">Заключение<br>(Кк ≤ CD)</th>
-            <th rowspan="2">Исполнитель</th>
-          </tr>
-          <tr>
-            <th class="sub">Х1</th>
-            <th class="sub">Х2</th>
-          </tr>
-        </thead>
-        <tbody id="body-dens"></tbody>
-      </table>
-    </div>
+    <table>
+      <thead>
+        <tr>
+          <th rowspan="2">Дата</th>
+          <th rowspan="2">Шифр ОК</th>
+          <th rowspan="2">Шифр СО</th>
+          <th rowspan="2">Аттест. знач.<br>СО, С (кг/м³)</th>
+          <th rowspan="2">Погрешн.<br>СО, ±δ, %</th>
+          <th colspan="2">Результат контр. измерения, кг/м³</th>
+          <th rowspan="2">Хср</th>
+          <th rowspan="2">Кк =<br>|Хср − С|</th>
+          <th rowspan="2">r</th>
+          <th rowspan="2">R</th>
+          <th rowspan="2">Критич.<br>разница CD</th>
+          <th rowspan="2">Норм.<br>Δл</th>
+          <th rowspan="2">Заключение<br>(Кк ≤ CD)</th>
+          <th rowspan="2">Исполнитель</th>
+        </tr>
+        <tr>
+          <th class="sub">Х1</th>
+          <th class="sub">Х2</th>
+        </tr>
+      </thead>
+      <tbody id="tbody-dens"></tbody>
+    </table>
   </div>
 
-  <!-- TAB 4: СЕРОВОДОРОД -->
-  <div id="tab-h2s" class="tab-content">
-    <div class="info-bar">
-      <strong>НД:</strong> ГОСТ Р 50802-2021 Нефть. Метод определения сероводорода, метил- и этилмеркаптанов (2,0–50,0 ppm).<br>
+  <!-- ВКЛАДКА 4: СЕРОВОДОРОД И МЕРКАПТАНЫ -->
+  <div id="tab-h2s" class="tab-panel">
+    <div class="norm-box">
+      <strong>НД:</strong> ГОСТ Р 50802-2021 (Нефть. Метод определения сероводорода, метил- и этилмеркаптанов, 2,0–50,0 ppm).<br>
       <strong>Особенности расчёта:</strong> Универсальный ввод паспорта ПГС (% об., мг/м³ или ppm) + расширенная неопределённость U в единицах паспорта. Коэффициенты K (20 °C, 101,3 кПа): H2S = 1,417; CH3SH = 2,000; C2H5SH = 2,583.
     </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th rowspan="2">Дата</th>
-            <th rowspan="2">Шифр ОК</th>
-            <th rowspan="2">Баллон ПГС</th>
-            <th rowspan="2">Комп.</th>
-            <th rowspan="2">Пасп.<br>знач.</th>
-            <th rowspan="2">Ед.<br>изм.</th>
-            <th rowspan="2">Неопр.<br>U пасп.</th>
-            <th rowspan="2">СО, С<br>(ppm)</th>
-            <th colspan="2">Хроматограф, мг/м³</th>
-            <th rowspan="2">С1<br>(ppm)</th>
-            <th rowspan="2">С2<br>(ppm)</th>
-            <th rowspan="2">|С1−С2|</th>
-            <th rowspan="2">r</th>
-            <th rowspan="2">Повт.</th>
-            <th rowspan="2">Хср<br>(ppm)</th>
-            <th rowspan="2">Кк</th>
-            <th rowspan="2">CD</th>
-            <th rowspan="2">Точность<br>(Кк ≤ CD)</th>
-            <th rowspan="2">Исполнитель</th>
-          </tr>
-          <tr>
-            <th class="sub">Зам. 1</th>
-            <th class="sub">Зам. 2</th>
-          </tr>
-        </thead>
-        <tbody id="body-h2s"></tbody>
-      </table>
-    </div>
+    <table>
+      <thead>
+        <tr>
+          <th rowspan="2">Дата</th>
+          <th rowspan="2">Шифр ОК</th>
+          <th rowspan="2">Баллон ПГС</th>
+          <th rowspan="2">Комп.</th>
+          <th rowspan="2">Пасп.<br>знач.</th>
+          <th rowspan="2">Ед.<br>изм.</th>
+          <th rowspan="2">Неопр.<br>U пасп.</th>
+          <th rowspan="2">СО, С<br>(ppm)</th>
+          <th colspan="2">Хроматограф, мг/м³</th>
+          <th rowspan="2">С1<br>(ppm)</th>
+          <th rowspan="2">С2<br>(ppm)</th>
+          <th rowspan="2">|С1−С2|</th>
+          <th rowspan="2">r</th>
+          <th rowspan="2">Повт.</th>
+          <th rowspan="2">Хср<br>(ppm)</th>
+          <th rowspan="2">Кк</th>
+          <th rowspan="2">CD</th>
+          <th rowspan="2">Заключение<br>(Кк ≤ CD)</th>
+          <th rowspan="2">Исполнитель</th>
+        </tr>
+        <tr>
+          <th class="sub">Зам. 1</th>
+          <th class="sub">Зам. 2</th>
+        </tr>
+      </thead>
+      <tbody id="tbody-h2s"></tbody>
+    </table>
   </div>
 
   <div class="footer-bar">
     <div class="legend">
-      <span class="legend-box"></span>
-      <span>Жёлтые ячейки доступны для редактирования — попробуйте изменить замеры, единицы измерения или погрешность СО</span>
+      <span class="legend-swatch"></span>
+      <span>Жёлтые ячейки доступны для редактирования — попробуйте изменить замеры, единицы измерения или погрешность СО, чтобы проверить пересчёт формул.</span>
     </div>
     <div class="actions">
-      <button class="btn btn-reset" onclick="resetAll()">Сбросить к демо-примеру</button>
+      <button class="btn btn-reset" onclick="resetDemo()">Сбросить к демо-примеру</button>
       <button class="btn btn-print" onclick="window.print()">Печать / PDF</button>
     </div>
   </div>
 </div>
 
 <script>
-function switchTab(id, btn) {
-  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-  document.getElementById('tab-' + id).classList.add('active');
+const rnd = (val, dec) => {
+  const f = Math.pow(10, dec);
+  return Math.round((val + Number.EPSILON) * f) / f;
+};
+
+const demoData = {
+  hos: [
+    { date: '11.01.2027', ok: 'ОК-01/27', so: 'ХО-1/04.25', rows: [
+      { env: 'В нефти', c: 1.38, d: 10, x1: 1.30, x2: 1.40 },
+      { env: 'В нафте', c: 3.24, d: 9,  x1: 3.20, x2: 3.30 }
+    ], user: 'Иванов И.И.' },
+    { date: '13.01.2027', ok: 'ОК-02/27', so: 'ХО-1/01.23', rows: [
+      { env: 'В нефти', c: 2.90, d: 10, x1: 2.80, x2: 3.00 },
+      { env: 'В нафте', c: 6.20, d: 10, x1: 5.90, x2: 6.40 }
+    ], user: 'Петрова А.С.' },
+    { date: '15.01.2027', ok: 'ОК-03/27', so: 'ХО-1/04.25', rows: [
+      { env: 'В нефти', c: 1.38, d: 10, x1: 1.30, x2: 1.20 },
+      { env: 'В нафте', c: 3.24, d: 9,  x1: 4.60, x2: 4.80 }
+    ], user: 'Сидоров В.К.' }
+  ],
+  water: [
+    { date: '12.01.2027', ok: 'ОК-01/27', so: 'ГСО 11245', c: 0.45, d: 4.0, x1: 0.44, x2: 0.46, user: 'Иванов И.И.' },
+    { date: '18.01.2027', ok: 'ОК-02/27', so: 'ГСО 11246', c: 1.50, d: 3.5, x1: 1.48, x2: 1.52, user: 'Петрова А.С.' },
+    { date: '24.01.2027', ok: 'ОК-03/27', so: 'ГСО 11246', c: 1.50, d: 3.5, x1: 1.65, x2: 1.70, user: 'Сидоров В.К.' }
+  ],
+  dens: [
+    { date: '10.01.2027', ok: 'ОК-01/27', so: 'ГСО ПЛ-20', c: 845.2, d: 0.05, x1: 845.0, x2: 845.4, user: 'Иванов И.И.' },
+    { date: '19.01.2027', ok: 'ОК-02/27', so: 'ГСО ПЛ-20', c: 845.2, d: 0.05, x1: 845.3, x2: 845.5, user: 'Петрова А.С.' },
+    { date: '27.01.2027', ok: 'ОК-03/27', so: 'ГСО ПЛ-20', c: 845.2, d: 0.05, x1: 846.6, x2: 846.8, user: 'Сидоров В.К.' }
+  ],
+  h2s: [
+    { date: '12.01.2027', ok: 'ОК-01/27', so: '№ 16137-25', user: 'Иванов И.И.', items: [
+      { comp: 'H2S',    k: 1.417, pVal: 19.3,    unit: 'мг/м³', uVal: 1.4,     m1: 19.4500, m2: 19.1500 },
+      { comp: 'CH3SH',  k: 2.000, pVal: 18.8,    unit: 'мг/м³', uVal: 1.5,     m1: 18.6000, m2: 19.0000 },
+      { comp: 'C2H5SH', k: 2.583, pVal: 18.5,    unit: 'мг/м³', uVal: 1.5,     m1: 18.4000, m2: 18.7000 }
+    ]},
+    { date: '16.01.2027', ok: 'ОК-02/27', so: '№ М-32801', user: 'Петрова А.С.', items: [
+      { comp: 'H2S',    k: 1.417, pVal: 0.00139, unit: '% об.', uVal: 0.00011, m1: 19.6963, m2: 19.8380 },
+      { comp: 'CH3SH',  k: 2.000, pVal: 0.00097, unit: '% об.', uVal: 0.00008, m1: 19.4000, m2: 19.6000 },
+      { comp: 'C2H5SH', k: 2.583, pVal: 0.00075, unit: '% об.', uVal: 0.00006, m1: 19.3725, m2: 19.6308 }
+    ]},
+    { date: '20.01.2027', ok: 'ОК-03/27', so: 'ПГС-08/26', user: 'Сидоров В.К.', items: [
+      { comp: 'H2S',    k: 1.417, pVal: 20.6,    unit: 'ppm',   uVal: 1.5,     m1: 29.2000, m2: 34.8000 },
+      { comp: 'CH3SH',  k: 2.000, pVal: 20.9,    unit: 'ppm',   uVal: 1.6,     m1: 41.8000, m2: 42.1000 },
+      { comp: 'C2H5SH', k: 2.583, pVal: 20.7,    unit: 'ppm',   uVal: 1.6,     m1: 66.5000, m2: 67.1000 }
+    ]}
+  ]
+};
+
+let state = JSON.parse(JSON.stringify(demoData));
+
+function openTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
   btn.classList.add('active');
 }
 
-const initHos = [
-  { date: '11.01.2027', ok: 'ОК-01/27', so: 'ХО-1/04.25', isp: 'Иванов И.И.',
-    oil: { c: 1.38, d: 10, x1: 1.30, x2: 1.40 },
-    naf: { c: 3.24, d: 9,  x1: 3.20, x2: 3.30 } },
-  { date: '13.01.2027', ok: 'ОК-02/27', so: 'ХО-1/01.23', isp: 'Петрова А.С.',
-    oil: { c: 2.90, d: 10, x1: 2.80, x2: 3.00 },
-    naf: { c: 6.20, d: 10, x1: 5.90, x2: 6.40 } },
-  { date: '15.01.2027', ok: 'ОК-03/27', so: 'ХО-1/04.25', isp: 'Сидоров В.К.',
-    oil: { c: 1.38, d: 10, x1: 1.30, x2: 1.20 },
-    naf: { c: 3.24, d: 9,  x1: 4.60, x2: 4.80 } }
-];
+function renderAll() {
+  renderHos();
+  renderWater();
+  renderDens();
+  renderH2s();
+}
 
-const initWater = [
-  { date: '11.01.2027', ok: 'ОК-01/27', so: 'ГСО 11068-2018', c: 0.12, d: 10, x1: 0.12, x2: 0.14, isp: 'Иванов И.И.' },
-  { date: '14.01.2027', ok: 'ОК-02/27', so: 'ГСО 11069-2018', c: 1.45, d: 5,  x1: 1.48, x2: 1.44, isp: 'Петрова А.С.' },
-  { date: '18.01.2027', ok: 'ОК-03/27', so: 'ГСО 11068-2018', c: 0.12, d: 10, x1: 0.30, x2: 0.32, isp: 'Сидоров В.К.' }
-];
+function renderHos() {
+  const tb = document.getElementById('tbody-hos');
+  tb.innerHTML = '';
+  state.hos.forEach((blk, bi) => {
+    const cls = bi % 2 === 0 ? 'block-even' : 'block-odd';
+    blk.rows.forEach((row, ri) => {
+      const tr = document.createElement('tr');
+      tr.className = cls + (ri === blk.rows.length - 1 ? ' block-end' : '');
+      const xcp = rnd((row.x1 + row.x2) / 2, 2);
+      const kk = rnd(Math.abs(xcp - row.c), 2);
+      const r = row.env === 'В нефти' ? rnd(0.643 * Math.pow(xcp, 0.44), 2) : 0.60;
+      const R = row.env === 'В нефти' ? rnd(1.235 * Math.pow(xcp, 0.44), 2) : 0.80;
+      const dSo = row.c * row.d / 100;
+      const cd = rnd((1 / Math.SQRT2) * Math.sqrt(R*R - (r*r)/2 + dSo*dSo), 2);
+      const dl = rnd(R * (1.96 / 2.77) * 0.84, 2);
+      const ok = rnd(kk, 6) <= rnd(cd, 6);
 
-const initDens = [
-  { date: '12.01.2027', ok: 'ОК-01/27', so: 'ГСО 8579-2004', c: 842.5, d: 0.05, x1: 842.4, x2: 842.6, isp: 'Иванов И.И.' },
-  { date: '15.01.2027', ok: 'ОК-02/27', so: 'ГСО 8580-2004', c: 876.2, d: 0.05, x1: 876.5, x2: 876.1, isp: 'Петрова А.С.' },
-  { date: '19.01.2027', ok: 'ОК-03/27', so: 'ГСО 8579-2004', c: 842.5, d: 0.05, x1: 844.1, x2: 844.3, isp: 'Сидоров В.К.' }
-];
-
-const initH2S = [
-  { date: '12.01.2027', ok: 'ОК-01/27', so: '№ 16137-25', isp: 'Иванов И.И.', rows: [
-    { comp: 'H2S',    k: 1.417, unit: 'мг/м³', val: 19.3, u: 1.4, m1: 19.4500, m2: 19.1500 },
-    { comp: 'CH3SH',  k: 2.000, unit: 'мг/м³', val: 18.8, u: 1.5, m1: 18.6000, m2: 19.0000 },
-    { comp: 'C2H5SH', k: 2.583, unit: 'мг/м³', val: 18.5, u: 1.5, m1: 18.4000, m2: 18.7000 }
-  ]},
-  { date: '16.01.2027', ok: 'ОК-02/27', so: '№ М-32801', isp: 'Петрова А.С.', rows: [
-    { comp: 'H2S',    k: 1.417, unit: '% об.', val: 0.00139, u: 0.00011, m1: 19.6963, m2: 19.8380 },
-    { comp: 'CH3SH',  k: 2.000, unit: '% об.', val: 0.00097, u: 0.00008, m1: 19.4000, m2: 19.6000 },
-    { comp: 'C2H5SH', k: 2.583, unit: '% об.', val: 0.00075, u: 0.00006, m1: 19.3725, m2: 19.6308 }
-  ]},
-  { date: '20.01.2027', ok: 'ОК-03/27', so: 'ПГС-08/26', isp: 'Сидоров В.К.', rows: [
-    { comp: 'H2S',    k: 1.417, unit: 'ppm', val: 20.6, u: 1.5, m1: 29.2000, m2: 34.8000 },
-    { comp: 'CH3SH',  k: 2.000, unit: 'ppm', val: 20.9, u: 1.6, m1: 41.8000, m2: 42.1000 },
-    { comp: 'C2H5SH', k: 2.583, unit: 'ppm', val: 20.7, u: 1.6, m1: 66.5000, m2: 67.1000 }
-  ]}
-];
-
-function buildTables() {
-  const bHos = document.getElementById('body-hos');
-  bHos.innerHTML = '';
-  initHos.forEach((blk, idx) => {
-    const z = idx % 2 === 1 ? 'zebra' : '';
-    bHos.innerHTML += `
-      <tr class="${z}" id="hos-${idx}-oil">
-        <td rowspan="2">${blk.date}</td>
-        <td rowspan="2">${blk.ok}</td>
-        <td rowspan="2">${blk.so}</td>
-        <td><strong>В нефти</strong></td>
-        <td><input type="number" step="0.01" value="${blk.oil.c}" oninput="calcHos(${idx},'oil')"></td>
-        <td><input type="number" step="0.1" value="${blk.oil.d}" oninput="calcHos(${idx},'oil')"></td>
-        <td><input type="number" step="0.01" value="${blk.oil.x1}" oninput="calcHos(${idx},'oil')"></td>
-        <td><input type="number" step="0.01" value="${blk.oil.x2}" oninput="calcHos(${idx},'oil')"></td>
-        <td class="highlight" id="hos-${idx}-oil-avg"></td>
-        <td class="calc" id="hos-${idx}-oil-kk"></td>
-        <td class="calc" id="hos-${idx}-oil-r"></td>
-        <td class="calc" id="hos-${idx}-oil-R"></td>
-        <td class="highlight" id="hos-${idx}-oil-cd"></td>
-        <td class="calc" id="hos-${idx}-oil-dl"></td>
-        <td id="hos-${idx}-oil-st"></td>
-        <td rowspan="2">${blk.isp}</td>
-      </tr>
-      <tr class="${z}" id="hos-${idx}-naf">
-        <td><strong>В нафте</strong></td>
-        <td><input type="number" step="0.01" value="${blk.naf.c}" oninput="calcHos(${idx},'naf')"></td>
-        <td><input type="number" step="0.1" value="${blk.naf.d}" oninput="calcHos(${idx},'naf')"></td>
-        <td><input type="number" step="0.01" value="${blk.naf.x1}" oninput="calcHos(${idx},'naf')"></td>
-        <td><input type="number" step="0.01" value="${blk.naf.x2}" oninput="calcHos(${idx},'naf')"></td>
-        <td class="highlight" id="hos-${idx}-naf-avg"></td>
-        <td class="calc" id="hos-${idx}-naf-kk"></td>
-        <td class="calc" id="hos-${idx}-naf-r"></td>
-        <td class="calc" id="hos-${idx}-naf-R"></td>
-        <td class="highlight" id="hos-${idx}-naf-cd"></td>
-        <td class="calc" id="hos-${idx}-naf-dl"></td>
-        <td id="hos-${idx}-naf-st"></td>
-      </tr>`;
-  });
-
-  const bWat = document.getElementById('body-water');
-  bWat.innerHTML = '';
-  initWater.forEach((row, idx) => {
-    const z = idx % 2 === 1 ? 'zebra' : '';
-    bWat.innerHTML += `
-      <tr class="${z}" id="wat-${idx}">
-        <td>${row.date}</td><td>${row.ok}</td><td>${row.so}</td>
-        <td><input type="number" step="0.01" value="${row.c}" oninput="calcWater(${idx})"></td>
-        <td><input type="number" step="0.1" value="${row.d}" oninput="calcWater(${idx})"></td>
-        <td><input type="number" step="0.01" value="${row.x1}" oninput="calcWater(${idx})"></td>
-        <td><input type="number" step="0.01" value="${row.x2}" oninput="calcWater(${idx})"></td>
-        <td class="highlight" id="wat-${idx}-avg"></td>
-        <td class="calc" id="wat-${idx}-kk"></td>
-        <td class="calc" id="wat-${idx}-r"></td>
-        <td class="calc" id="wat-${idx}-R"></td>
-        <td class="highlight" id="wat-${idx}-cd"></td>
-        <td class="calc" id="wat-${idx}-dl"></td>
-        <td id="wat-${idx}-st"></td>
-        <td>${row.isp}</td>
-      </tr>`;
-  });
-
-  const bDen = document.getElementById('body-dens');
-  bDen.innerHTML = '';
-  initDens.forEach((row, idx) => {
-    const z = idx % 2 === 1 ? 'zebra' : '';
-    bDen.innerHTML += `
-      <tr class="${z}" id="den-${idx}">
-        <td>${row.date}</td><td>${row.ok}</td><td>${row.so}</td>
-        <td><input type="number" step="0.1" value="${row.c}" oninput="calcDens(${idx})"></td>
-        <td><input type="number" step="0.01" value="${row.d}" oninput="calcDens(${idx})"></td>
-        <td><input type="number" step="0.1" value="${row.x1}" oninput="calcDens(${idx})"></td>
-        <td><input type="number" step="0.1" value="${row.x2}" oninput="calcDens(${idx})"></td>
-        <td class="highlight" id="den-${idx}-avg"></td>
-        <td class="calc" id="den-${idx}-kk"></td>
-        <td class="calc" id="den-${idx}-r"></td>
-        <td class="calc" id="den-${idx}-R"></td>
-        <td class="highlight" id="den-${idx}-cd"></td>
-        <td class="calc" id="den-${idx}-dl"></td>
-        <td id="den-${idx}-st"></td>
-        <td>${row.isp}</td>
-      </tr>`;
-  });
-
-  const bH2s = document.getElementById('body-h2s');
-  bH2s.innerHTML = '';
-  initH2S.forEach((blk, bIdx) => {
-    const z = bIdx % 2 === 1 ? 'zebra' : '';
-    blk.rows.forEach((r, rIdx) => {
-      const firstCells = rIdx === 0 ? `<td rowspan="3">${blk.date}</td><td rowspan="3">${blk.ok}</td><td rowspan="3">${blk.so}</td>` : '';
-      const lastCell = rIdx === 0 ? `<td rowspan="3">${blk.isp}</td>` : '';
-      bH2s.innerHTML += `
-        <tr class="${z}" id="h2s-${bIdx}-${rIdx}">
-          ${firstCells}
-          <td><strong>${r.comp}</strong></td>
-          <td><input type="number" step="any" value="${r.val}" oninput="calcH2S(${bIdx},${rIdx})"></td>
-          <td>
-            <select onchange="calcH2S(${bIdx},${rIdx})">
-              <option value="% об." ${r.unit==='% об.'?'selected':''}>% об.</option>
-              <option value="мг/м³" ${r.unit==='мг/м³'?'selected':''}>мг/м³</option>
-              <option value="ppm" ${r.unit==='ppm'?'selected':''}>ppm</option>
-            </select>
-          </td>
-          <td><input type="number" step="any" value="${r.u}" oninput="calcH2S(${bIdx},${rIdx})"></td>
-          <td class="highlight" id="h2s-${bIdx}-${rIdx}-cppm"></td>
-          <td><input type="number" step="0.0001" value="${r.m1.toFixed(4)}" oninput="calcH2S(${bIdx},${rIdx})"></td>
-          <td><input type="number" step="0.0001" value="${r.m2.toFixed(4)}" oninput="calcH2S(${bIdx},${rIdx})"></td>
-          <td class="calc" id="h2s-${bIdx}-${rIdx}-c1"></td>
-          <td class="calc" id="h2s-${bIdx}-${rIdx}-c2"></td>
-          <td class="calc" id="h2s-${bIdx}-${rIdx}-diff"></td>
-          <td class="calc" id="h2s-${bIdx}-${rIdx}-r"></td>
-          <td id="h2s-${bIdx}-${rIdx}-rep"></td>
-          <td class="highlight" id="h2s-${bIdx}-${rIdx}-avg"></td>
-          <td class="calc" id="h2s-${bIdx}-${rIdx}-kk"></td>
-          <td class="highlight" id="h2s-${bIdx}-${rIdx}-cd"></td>
-          <td id="h2s-${bIdx}-${rIdx}-acc"></td>
-          ${lastCell}
-        </tr>`;
+      let html = '';
+      if (ri === 0) {
+        html += `<td rowspan="2">${blk.date}</td><td rowspan="2">${blk.ok}</td><td rowspan="2">${blk.so}</td>`;
+      }
+      html += `
+        <td><strong>${row.env}</strong></td>
+        <td><input type="number" step="0.01" value="${row.c}" onchange="state.hos[${bi}].rows[${ri}].c=parseFloat(this.value)||0;renderHos()"></td>
+        <td><input type="number" step="0.1" value="${row.d}" onchange="state.hos[${bi}].rows[${ri}].d=parseFloat(this.value)||0;renderHos()"></td>
+        <td><input type="number" step="0.01" value="${row.x1}" onchange="state.hos[${bi}].rows[${ri}].x1=parseFloat(this.value)||0;renderHos()"></td>
+        <td><input type="number" step="0.01" value="${row.x2}" onchange="state.hos[${bi}].rows[${ri}].x2=parseFloat(this.value)||0;renderHos()"></td>
+        <td class="calc">${xcp.toFixed(2)}</td>
+        <td class="calc">${kk.toFixed(2)}</td>
+        <td>${r.toFixed(2)}</td>
+        <td>${R.toFixed(2)}</td>
+        <td class="calc">${cd.toFixed(2)}</td>
+        <td>${dl.toFixed(2)}</td>
+        <td><span class="${ok ? 'badge-ok' : 'badge-fail'}">${ok ? 'уд' : 'неуд'}</span></td>
+      `;
+      if (ri === 0) {
+        html += `<td rowspan="2">${blk.user}</td>`;
+      }
+      tr.innerHTML = html;
+      tb.appendChild(tr);
     });
   });
-
-  recalcAll();
 }
 
-function calcHos(idx, type) {
-  const tr = document.getElementById(`hos-${idx}-${type}`);
-  const inp = tr.querySelectorAll('input');
-  const c = parseFloat(inp[0].value), d = parseFloat(inp[1].value);
-  const x1 = parseFloat(inp[2].value), x2 = parseFloat(inp[3].value);
-  if ([c,d,x1,x2].some(isNaN)) return;
-  const avg = (x1 + x2) / 2;
-  const kk = Math.abs(avg - c);
-  const r = type === 'oil' ? 0.643 * Math.pow(avg, 0.44) : 0.6;
-  const R = type === 'oil' ? 1.235 * Math.pow(avg, 0.44) : 0.8;
-  const dco = c * d / 100;
-  const cd = (1 / Math.sqrt(2)) * Math.sqrt(R*R - (r*r)/2 + dco*dco);
-  const dl = R * (1.96 / 2.77) * 0.84;
-  const ok = Math.round(kk*1e6) <= Math.round(cd*1e6);
+function renderWater() {
+  const tb = document.getElementById('tbody-water');
+  tb.innerHTML = '';
+  state.water.forEach((row, i) => {
+    const tr = document.createElement('tr');
+    tr.className = (i % 2 === 0 ? 'block-even' : 'block-odd') + ' block-end';
+    const xcp = rnd((row.x1 + row.x2) / 2, 2);
+    const kk = rnd(Math.abs(xcp - row.c), 2);
+    const r = xcp <= 1.0 ? 0.10 : rnd(0.02 * xcp, 3);
+    const R = xcp <= 1.0 ? 0.20 : rnd(0.10 * xcp, 3);
+    const dSo = row.c * row.d / 100;
+    const cd = rnd((1 / Math.SQRT2) * Math.sqrt(R*R - (r*r)/2 + dSo*dSo), 2);
+    const dl = rnd(R * (1.96 / 2.77) * 0.84, 2);
+    const ok = rnd(kk, 6) <= rnd(cd, 6);
 
-  document.getElementById(`hos-${idx}-${type}-avg`).textContent = avg.toFixed(2);
-  document.getElementById(`hos-${idx}-${type}-kk`).textContent = kk.toFixed(2);
-  document.getElementById(`hos-${idx}-${type}-r`).textContent = r.toFixed(2);
-  document.getElementById(`hos-${idx}-${type}-R`).textContent = R.toFixed(2);
-  document.getElementById(`hos-${idx}-${type}-cd`).textContent = cd.toFixed(2);
-  document.getElementById(`hos-${idx}-${type}-dl`).textContent = dl.toFixed(2);
-  document.getElementById(`hos-${idx}-${type}-st`).innerHTML = `<span class="status ${ok?'ok':'bad'}">${ok?'уд':'неуд'}</span>`;
+    tr.innerHTML = `
+      <td>${row.date}</td>
+      <td>${row.ok}</td>
+      <td>${row.so}</td>
+      <td><input type="number" step="0.01" value="${row.c}" onchange="state.water[${i}].c=parseFloat(this.value)||0;renderWater()"></td>
+      <td><input type="number" step="0.1" value="${row.d}" onchange="state.water[${i}].d=parseFloat(this.value)||0;renderWater()"></td>
+      <td><input type="number" step="0.01" value="${row.x1}" onchange="state.water[${i}].x1=parseFloat(this.value)||0;renderWater()"></td>
+      <td><input type="number" step="0.01" value="${row.x2}" onchange="state.water[${i}].x2=parseFloat(this.value)||0;renderWater()"></td>
+      <td class="calc">${xcp.toFixed(2)}</td>
+      <td class="calc">${kk.toFixed(2)}</td>
+      <td>${r.toFixed(2)}</td>
+      <td>${R.toFixed(2)}</td>
+      <td class="calc">${cd.toFixed(2)}</td>
+      <td>${dl.toFixed(2)}</td>
+      <td><span class="${ok ? 'badge-ok' : 'badge-fail'}">${ok ? 'уд' : 'неуд'}</span></td>
+      <td>${row.user}</td>
+    `;
+    tb.appendChild(tr);
+  });
 }
 
-function calcWater(idx) {
-  const tr = document.getElementById(`wat-${idx}`);
-  const inp = tr.querySelectorAll('input');
-  const c = parseFloat(inp[0].value), d = parseFloat(inp[1].value);
-  const x1 = parseFloat(inp[2].value), x2 = parseFloat(inp[3].value);
-  if ([c,d,x1,x2].some(isNaN)) return;
-  const avg = (x1 + x2) / 2;
-  const kk = Math.abs(avg - c);
-  const r = avg <= 1.0 ? 0.1 : 0.02 * avg;
-  const R = avg <= 1.0 ? 0.2 : 0.10 * avg;
-  const dco = c * d / 100;
-  const cd = (1 / Math.sqrt(2)) * Math.sqrt(R*R - (r*r)/2 + dco*dco);
-  const dl = R * (1.96 / 2.77) * 0.84;
-  const ok = Math.round(kk*1e6) <= Math.round(cd*1e6);
+function renderDens() {
+  const tb = document.getElementById('tbody-dens');
+  tb.innerHTML = '';
+  state.dens.forEach((row, i) => {
+    const tr = document.createElement('tr');
+    tr.className = (i % 2 === 0 ? 'block-even' : 'block-odd') + ' block-end';
+    const xcp = rnd((row.x1 + row.x2) / 2, 1);
+    const kk = rnd(Math.abs(xcp - row.c), 1);
+    const r = 0.6;
+    const R = 1.5;
+    const dSo = row.c * row.d / 100;
+    const cd = rnd((1 / Math.SQRT2) * Math.sqrt(R*R - (r*r)/2 + dSo*dSo), 1);
+    const dl = rnd(R * (1.96 / 2.77) * 0.84, 1);
+    const ok = rnd(kk, 6) <= rnd(cd, 6);
 
-  document.getElementById(`wat-${idx}-avg`).textContent = avg.toFixed(2);
-  document.getElementById(`wat-${idx}-kk`).textContent = kk.toFixed(2);
-  document.getElementById(`wat-${idx}-r`).textContent = r.toFixed(2);
-  document.getElementById(`wat-${idx}-R`).textContent = R.toFixed(2);
-  document.getElementById(`wat-${idx}-cd`).textContent = cd.toFixed(2);
-  document.getElementById(`wat-${idx}-dl`).textContent = dl.toFixed(2);
-  document.getElementById(`wat-${idx}-st`).innerHTML = `<span class="status ${ok?'ok':'bad'}">${ok?'уд':'неуд'}</span>`;
+    tr.innerHTML = `
+      <td>${row.date}</td>
+      <td>${row.ok}</td>
+      <td>${row.so}</td>
+      <td><input type="number" step="0.1" value="${row.c}" onchange="state.dens[${i}].c=parseFloat(this.value)||0;renderDens()"></td>
+      <td><input type="number" step="0.01" value="${row.d}" onchange="state.dens[${i}].d=parseFloat(this.value)||0;renderDens()"></td>
+      <td><input type="number" step="0.1" value="${row.x1}" onchange="state.dens[${i}].x1=parseFloat(this.value)||0;renderDens()"></td>
+      <td><input type="number" step="0.1" value="${row.x2}" onchange="state.dens[${i}].x2=parseFloat(this.value)||0;renderDens()"></td>
+      <td class="calc">${xcp.toFixed(1)}</td>
+      <td class="calc">${kk.toFixed(1)}</td>
+      <td>${r.toFixed(1)}</td>
+      <td>${R.toFixed(1)}</td>
+      <td class="calc">${cd.toFixed(1)}</td>
+      <td>${dl.toFixed(1)}</td>
+      <td><span class="${ok ? 'badge-ok' : 'badge-fail'}">${ok ? 'уд' : 'неуд'}</span></td>
+      <td>${row.user}</td>
+    `;
+    tb.appendChild(tr);
+  });
 }
 
-function calcDens(idx) {
-  const tr = document.getElementById(`den-${idx}`);
-  const inp = tr.querySelectorAll('input');
-  const c = parseFloat(inp[0].value), d = parseFloat(inp[1].value);
-  const x1 = parseFloat(inp[2].value), x2 = parseFloat(inp[3].value);
-  if ([c,d,x1,x2].some(isNaN)) return;
-  const avg = Math.round(((x1 + x2) / 2) * 10) / 10;
-  const kk = Math.abs(avg - c);
-  const r = 0.6, R = 1.5;
-  const dco = c * d / 100;
-  const cd = (1 / Math.sqrt(2)) * Math.sqrt(R*R - (r*r)/2 + dco*dco);
-  const dl = R * (1.96 / 2.77) * 0.84;
-  const ok = Math.round(kk*1e6) <= Math.round(cd*1e6);
-
-  document.getElementById(`den-${idx}-avg`).textContent = avg.toFixed(1);
-  document.getElementById(`den-${idx}-kk`).textContent = kk.toFixed(2);
-  document.getElementById(`den-${idx}-r`).textContent = r.toFixed(1);
-  document.getElementById(`den-${idx}-R`).textContent = R.toFixed(1);
-  document.getElementById(`den-${idx}-cd`).textContent = cd.toFixed(2);
-  document.getElementById(`den-${idx}-dl`).textContent = dl.toFixed(2);
-  document.getElementById(`den-${idx}-st`).innerHTML = `<span class="status ${ok?'ok':'bad'}">${ok?'уд':'неуд'}</span>`;
+function toPpm(val, unit, k) {
+  if (unit === '% об.') return val * 10000;
+  if (unit === 'мг/м³') return val / k;
+  return val;
 }
 
-function calcH2S(bIdx, rIdx) {
-  const k = initH2S[bIdx].rows[rIdx].k;
-  const tr = document.getElementById(`h2s-${bIdx}-${rIdx}`);
-  const inp = tr.querySelectorAll('input');
-  const unit = tr.querySelector('select').value;
-  const val = parseFloat(inp[0].value), u = parseFloat(inp[1].value);
-  const m1 = parseFloat(inp[2].value), m2 = parseFloat(inp[3].value);
-  if ([val,u,m1,m2].some(isNaN)) return;
+function renderH2s() {
+  const tb = document.getElementById('tbody-h2s');
+  tb.innerHTML = '';
+  state.h2s.forEach((blk, bi) => {
+    const cls = bi % 2 === 0 ? 'block-even' : 'block-odd';
+    blk.items.forEach((it, ii) => {
+      const tr = document.createElement('tr');
+      tr.className = cls + (ii === blk.items.length - 1 ? ' block-end' : '');
+      const cPpm = rnd(toPpm(it.pVal, it.unit, it.k), 2);
+      const uPpm = toPpm(it.uVal, it.unit, it.k);
+      const c1 = rnd(it.m1 / it.k, 2);
+      const c2 = rnd(it.m2 / it.k, 2);
+      const diff = rnd(Math.abs(c1 - c2), 2);
+      const xcp = rnd((c1 + c2) / 2, 2);
+      const kk = rnd(Math.abs(xcp - cPpm), 2);
 
-  const toPpm = (v) => unit === '% об.' ? v * 10000 : (unit === 'мг/м³' ? v / k : v);
-  const cPpm = toPpm(val);
-  const uPpm = toPpm(u);
-  const c1 = m1 / k, c2 = m2 / k;
-  const diff = Math.abs(c1 - c2);
-  const avg = (c1 + c2) / 2;
-  const kk = Math.abs(avg - cPpm);
+      let r = 1.0, R = 1.5;
+      if (xcp > 30) { r = 5.0; R = 11.0; }
+      else if (xcp > 10) { r = 3.0; R = 6.0; }
+      else if (xcp > 3) { r = 1.5; R = 3.0; }
 
-  let r = 5.0, R = 11.0;
-  if (avg <= 3) { r = 1.0; R = 1.5; }
-  else if (avg <= 10) { r = 1.5; R = 3.0; }
-  else if (avg <= 30) { r = 3.0; R = 6.0; }
+      const okRep = rnd(diff, 6) <= rnd(r, 6);
+      const cd = rnd((1 / Math.SQRT2) * Math.sqrt(R*R - (r*r)/2 + uPpm*uPpm), 2);
+      const okAcc = rnd(kk, 6) <= rnd(cd, 6);
 
-  const cd = (1 / Math.sqrt(2)) * Math.sqrt(R*R - (r*r)/2 + uPpm*uPpm);
-  const repOk = Math.round(diff*1e6) <= Math.round(r*1e6);
-  const accOk = Math.round(kk*1e6) <= Math.round(cd*1e6);
-
-  document.getElementById(`h2s-${bIdx}-${rIdx}-cppm`).textContent = cPpm.toFixed(2);
-  document.getElementById(`h2s-${bIdx}-${rIdx}-c1`).textContent = c1.toFixed(2);
-  document.getElementById(`h2s-${bIdx}-${rIdx}-c2`).textContent = c2.toFixed(2);
-  document.getElementById(`h2s-${bIdx}-${rIdx}-diff`).textContent = diff.toFixed(2);
-  document.getElementById(`h2s-${bIdx}-${rIdx}-r`).textContent = r.toFixed(1);
-  document.getElementById(`h2s-${bIdx}-${rIdx}-rep`).innerHTML = `<span class="status ${repOk?'ok':'bad'}">${repOk?'уд':'неуд'}</span>`;
-  document.getElementById(`h2s-${bIdx}-${rIdx}-avg`).textContent = avg.toFixed(2);
-  document.getElementById(`h2s-${bIdx}-${rIdx}-kk`).textContent = kk.toFixed(2);
-  document.getElementById(`h2s-${bIdx}-${rIdx}-cd`).textContent = cd.toFixed(2);
-  document.getElementById(`h2s-${bIdx}-${rIdx}-acc`).innerHTML = `<span class="status ${accOk?'ok':'bad'}">${accOk?'уд':'неуд'}</span>`;
+      let html = '';
+      if (ii === 0) {
+        html += `<td rowspan="3">${blk.date}</td><td rowspan="3">${blk.ok}</td><td rowspan="3">${blk.so}</td>`;
+      }
+      html += `
+        <td><strong>${it.comp}</strong></td>
+        <td><input type="number" step="any" value="${it.pVal}" onchange="state.h2s[${bi}].items[${ii}].pVal=parseFloat(this.value)||0;renderH2s()"></td>
+        <td>
+          <select onchange="state.h2s[${bi}].items[${ii}].unit=this.value;renderH2s()">
+            <option value="% об." ${it.unit === '% об.' ? 'selected' : ''}>% об.</option>
+            <option value="мг/м³" ${it.unit === 'мг/м³' ? 'selected' : ''}>мг/м³</option>
+            <option value="ppm" ${it.unit === 'ppm' ? 'selected' : ''}>ppm</option>
+          </select>
+        </td>
+        <td><input type="number" step="any" value="${it.uVal}" onchange="state.h2s[${bi}].items[${ii}].uVal=parseFloat(this.value)||0;renderH2s()"></td>
+        <td class="calc">${cPpm.toFixed(2)}</td>
+        <td><input type="number" step="0.0001" value="${it.m1.toFixed(4)}" onchange="state.h2s[${bi}].items[${ii}].m1=parseFloat(this.value)||0;renderH2s()"></td>
+        <td><input type="number" step="0.0001" value="${it.m2.toFixed(4)}" onchange="state.h2s[${bi}].items[${ii}].m2=parseFloat(this.value)||0;renderH2s()"></td>
+        <td>${c1.toFixed(2)}</td>
+        <td>${c2.toFixed(2)}</td>
+        <td>${diff.toFixed(2)}</td>
+        <td>${r.toFixed(1)}</td>
+        <td><span class="${okRep ? 'badge-ok' : 'badge-fail'}">${okRep ? 'уд' : 'неуд'}</span></td>
+        <td class="calc">${xcp.toFixed(2)}</td>
+        <td>${kk.toFixed(2)}</td>
+        <td class="calc">${cd.toFixed(2)}</td>
+        <td><span class="${okAcc ? 'badge-ok' : 'badge-fail'}">${okAcc ? 'уд' : 'неуд'}</span></td>
+      `;
+      if (ii === 0) {
+        html += `<td rowspan="3">${blk.user}</td>`;
+      }
+      tr.innerHTML = html;
+      tb.appendChild(tr);
+    });
+  });
 }
 
-function recalcAll() {
-  initHos.forEach((_, i) => { calcHos(i,'oil'); calcHos(i,'naf'); });
-  initWater.forEach((_, i) => calcWater(i));
-  initDens.forEach((_, i) => calcDens(i));
-  initH2S.forEach((b, bi) => b.rows.forEach((_, ri) => calcH2S(bi, ri)));
+function resetDemo() {
+  state = JSON.parse(JSON.stringify(demoData));
+  renderAll();
 }
 
-function resetAll() { buildTables(); }
-
-buildTables();
+renderAll();
 </script>
 </body>
 </html>
