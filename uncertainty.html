@@ -3,395 +3,201 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Отчёт по оценке неопределённости результатов измерений (ГОСТ Р 50802-2021)</title>
+<title>Оценка неопределённости измерений (ГОСТ Р 50802-2021) — Портфолио</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    background: #f1f5f9;
-    color: #0f172a;
-    padding: 16px;
-    font-size: 13px;
-  }
-  .container {
-    max-width: 1580px;
-    margin: 0 auto;
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-radius: 12px;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
-    padding: 20px 24px;
-  }
-  .topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .back-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    text-decoration: none;
-    color: #1e40af;
-    background: #eff6ff;
-    border: 1px solid #bfdbfe;
-    padding: 5px 12px;
-    border-radius: 7px;
-    font-weight: 600;
-    font-size: 12px;
-  }
-  .back-btn:hover { background: #dbeafe; }
-  .badge-demo {
-    background: #e0f2fe;
-    color: #0369a1;
-    border: 1px solid #7dd3fc;
-    padding: 5px 12px;
-    border-radius: 7px;
-    font-weight: 700;
-    font-size: 11px;
-    letter-spacing: 0.04em;
-  }
-  h1 {
-    font-size: 20px;
-    font-weight: 700;
-    color: #0f172a;
-    margin-bottom: 4px;
-  }
-  .subtitle {
-    color: #475569;
-    font-size: 12.5px;
-    margin-bottom: 16px;
-  }
-  .tabs {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 14px;
-  }
-  .tab-btn {
-    padding: 8px 16px;
-    border-radius: 8px;
-    border: 1px solid #cbd5e1;
-    background: #ffffff;
-    color: #334155;
-    font-weight: 600;
-    font-size: 13px;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .tab-btn:hover { background: #f8fafc; border-color: #94a3b8; }
-  .tab-btn.active {
-    background: #1d4ed8;
-    color: #ffffff;
-    border-color: #1d4ed8;
-    box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
-  }
-  .info-box {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-left: 4px solid #2563eb;
-    border-radius: 8px;
-    padding: 10px 14px;
-    margin-bottom: 16px;
-    font-size: 12.5px;
-    line-height: 1.5;
-    color: #334155;
-  }
-  .kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin-bottom: 18px;
-  }
-  .kpi-card {
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-radius: 9px;
-    padding: 10px 14px;
-  }
-  .kpi-label {
-    font-size: 11.5px;
-    color: #64748b;
-    margin-bottom: 4px;
-  }
-  .kpi-val {
-    font-size: 15.5px;
-    font-weight: 700;
-    color: #0f172a;
-  }
-  .kpi-card.ok {
-    background: #f0fdf4;
-    border-color: #86efac;
-  }
-  .kpi-card.ok .kpi-val { color: #15803d; }
-  .kpi-card.bad {
-    background: #fef2f2;
-    border-color: #fca5a5;
-  }
-  .kpi-card.bad .kpi-val { color: #b91c1c; }
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body { margin: 0; padding: 16px; background: #f4f6f9; color: #1f2937; }
+  .container { max-width: 1580px; margin: 0 auto; background: #fff; border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); padding: 20px; }
+  .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 12px; flex-wrap: wrap; }
+  .back-link { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; background: #eff6ff; color: #1d4ed8; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; border: 1px solid #bfdbfe; }
+  .back-link:hover { background: #dbeafe; }
+  .tabs { display: flex; gap: 8px; }
+  .tab-btn { padding: 7px 14px; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .tab-btn.active { background: #1e3a5f; color: #fff; border-color: #1e3a5f; }
+  .watermark { padding: 5px 12px; background: #fef9c3; color: #854d0e; border: 1px solid #fde047; border-radius: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; }
+  h1 { font-size: 20px; margin: 0 0 4px 0; color: #0f172a; }
+  .subtitle { font-size: 12.5px; color: #64748b; margin-bottom: 14px; }
 
-  .main-grid {
-    display: grid;
-    grid-template-columns: 38% 62%;
-    gap: 16px;
-    align-items: start;
-  }
-  .left-col {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-  .section-title {
-    font-size: 14px;
-    font-weight: 700;
-    color: #0f172a;
-    margin-bottom: 8px;
-  }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 12px;
-  }
-  th, td {
-    border: 1px solid #cbd5e1;
-    padding: 5px 6px;
-    text-align: center;
-    vertical-align: middle;
-  }
-  th {
-    background: #dbeafe;
-    color: #1e3a8a;
-    font-weight: 700;
-    font-size: 11.5px;
-    line-height: 1.25;
-  }
-  td.left { text-align: left; }
-  .num-blue { color: #1d4ed8; font-weight: 700; }
-  .num-bold { font-weight: 700; color: #0f172a; }
-  tr.zebra { background: #f8fafc; }
-  tr.summary-row {
-    background: #eff6ff;
-    font-weight: 700;
-  }
-  input[type="number"] {
-    width: 100%;
-    min-width: 52px;
-    background: #fefce8;
-    border: 1px solid #eab308;
-    border-radius: 4px;
-    padding: 3px 4px;
-    text-align: center;
-    font-family: inherit;
-    font-size: 12px;
-    color: #0f172a;
-    font-weight: 600;
-  }
-  input[type="number"]:focus {
-    outline: 2px solid #2563eb;
-    background: #ffffff;
-  }
-  .ua-merged {
-    background: #f8fafc;
-    font-weight: 700;
-    color: #1d4ed8;
-    font-size: 13px;
-  }
-  .footer-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 16px;
-    padding-top: 12px;
-    border-top: 1px solid #e2e8f0;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-  .hint {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 12px;
-    color: #64748b;
-  }
-  .hint-box {
-    width: 14px;
-    height: 14px;
-    background: #fefce8;
-    border: 1px solid #eab308;
-    border-radius: 3px;
-    display: inline-block;
-  }
-  .actions { display: flex; gap: 8px; }
-  .btn {
-    padding: 7px 14px;
-    border-radius: 7px;
-    border: none;
-    font-weight: 600;
-    font-size: 12.5px;
-    cursor: pointer;
-  }
-  .btn-reset { background: #2563eb; color: #ffffff; }
-  .btn-reset:hover { background: #1d4ed8; }
-  .btn-print { background: #0f766e; color: #ffffff; }
-  .btn-print:hover { background: #115e59; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 16px; }
+  .kpi-card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px 11px; background: #fff; transition: background-color 0.4s ease; }
+  .kpi-card.kpi-calc { background: #f0f7ff; border-color: #93c5fd; }
+  .kpi-card.flash { background-color: #bae6fd !important; }
+  .kpi-title { font-size: 10.5px; color: #64748b; font-weight: 600; margin-bottom: 4px; }
+  .kpi-val { font-size: 15px; font-weight: 700; color: #0f172a; }
+  .kpi-card.kpi-calc .kpi-val { color: #0369a1; }
 
-  @media (max-width: 1180px) {
-    .main-grid { grid-template-columns: 1fr; }
-    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-  }
+  .main-grid { display: grid; grid-template-columns: 38% 62%; gap: 16px; align-items: start; }
+  .section-title { font-size: 12.5px; font-weight: 700; color: #1e3a5f; text-transform: uppercase; letter-spacing: 0.3px; margin: 0 0 8px 0; }
+  .block-gap { margin-bottom: 14px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  th, td { border: 1px solid #cbd5e1; padding: 5px 5px; text-align: center; vertical-align: middle; }
+  thead th { background: #1e3a5f; color: #fff; font-weight: 600; }
+  td.left { text-align: left; padding-left: 8px; }
+  td.input-cell { background: #fefce8; padding: 3px; }
+  td.input-cell input { width: 100%; border: 1px solid #fde047; background: #fffbeb; border-radius: 4px; padding: 3px; text-align: center; font-size: 11.5px; font-weight: 600; color: #1e293b; }
+  td.calc { background: #f0f7ff; font-weight: 600; color: #0f172a; transition: background-color 0.4s ease; }
+  td.calc-start { background: #e0f2fe; font-weight: 700; color: #0369a1; border-left: 2px solid #7dd3fc; transition: background-color 0.4s ease; }
+  td.ua-col { background: #e0f2fe; font-weight: 700; color: #0369a1; font-size: 13px; border-left: 2px solid #7dd3fc; transition: background-color 0.4s ease; }
+  td.flash, tr.flash td { background-color: #bae6fd !important; }
+  tr.total-row td { background: #e2e8f0; font-weight: 700; color: #0f172a; }
+  tr.total-row td.calc, tr.total-row td.calc-start { background: #dbeafe; color: #1e3a8a; }
+
+  .badge-ok { display: inline-block; padding: 3px 9px; border-radius: 4px; background: #dcfce7; color: #166534; font-weight: 700; font-size: 12px; }
+  .badge-fail { display: inline-block; padding: 3px 9px; border-radius: 4px; background: #fee2e2; color: #991b1b; font-weight: 700; font-size: 12px; }
+
+  .footer-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; gap: 16px; }
+  .notes { flex: 1; background: #f8fafc; border-left: 4px solid #3b82f6; padding: 8px 12px; border-radius: 4px; font-size: 11.5px; color: #475569; line-height: 1.45; }
+  .btns { display: flex; gap: 8px; }
+  button.act { padding: 8px 14px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; border: 1px solid #cbd5e1; }
+  .btn-demo { background: #2563eb; color: #fff; border-color: #2563eb; }
+  .btn-print { background: #0d9488; color: #fff; border-color: #0d9488; }
+
   @media print {
-    @page { size: A4 landscape; margin: 7mm; }
-    body { background: #ffffff; padding: 0; font-size: 10px; }
-    .container { box-shadow: none; border: none; padding: 0; max-width: 100%; }
-    .back-btn, .tabs, .footer-bar { display: none !important; }
-    .main-grid { grid-template-columns: 37% 63%; gap: 10px; }
-    th, td { padding: 3px 4px; font-size: 9.5px; }
-    input[type="number"] { border: none; background: transparent; padding: 0; font-size: 9.5px; }
+    @page { size: landscape; margin: 7mm; }
+    body { background: #fff; padding: 0; }
+    .container { box-shadow: none; padding: 0; max-width: 100%; }
+    .top-bar, .btns { display: none !important; }
   }
 </style>
 </head>
 <body>
 <div class="container">
-  <div class="topbar">
-    <a href="index.html" class="back-btn">← На главную портфолио</a>
-    <span class="badge-demo">ДЕМО-ВЕРСИЯ • ПОРТФОЛИО</span>
+  <div class="top-bar">
+    <a href="index.html" class="back-link">← На главную портфолио</a>
+    <div class="tabs">
+      <button class="tab-btn active" id="tab_0" onclick="switchComp(0)">1. Сероводород (H₂S)</button>
+      <button class="tab-btn" id="tab_1" onclick="switchComp(1)">2. Метилмеркаптан (CH₃SH)</button>
+      <button class="tab-btn" id="tab_2" onclick="switchComp(2)">3. Этилмеркаптан (C₂H₅SH)</button>
+    </div>
+    <div class="watermark">ДЕМО-ВЕРСИЯ • ПОРТФОЛИО</div>
   </div>
 
-  <h1>Отчёт по оценке неопределённости результатов измерений (ГОСТ Р 50802-2021)</h1>
-  <div class="subtitle">Испытательная химико-аналитическая лаборатория • Метод газовой хроматографии с ПФД (сероводород, метил- и этилмеркаптан в нефти, млн⁻¹)</div>
-
-  <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab(0)">1. Сероводород (H₂S)</button>
-    <button class="tab-btn" onclick="switchTab(1)">2. Метилмеркаптан (CH₃SH)</button>
-    <button class="tab-btn" onclick="switchTab(2)">3. Этилмеркаптан (C₂H₅SH)</button>
-  </div>
-
-  <div class="info-box">
-    <strong>Модель измерения:</strong> C<sub>i</sub> = C<sub>ПГС,i</sub> · (S<sub>i</sub> / S<sub>ПГС,i</sub>) · (V<sub>ПГС</sub> / V<sub>пробы</sub>), в относительных величинах коэффициенты чувствительности c<sub>i</sub> = 1.<br>
-    <strong>Оценка по ГОСТ Р ИСО 5725-6 / GUM:</strong> Тип А — СКО среднего u<sub>A</sub> по n = 13 параллельным сериям (ν = 12); Тип В — хроматограф u<sub>B,отн</sub>(ГХ) = δ, микрошприцы u<sub>B,отн</sub> = a / √3, стандартный образец ГСО 10607-2015 u<sub>B,отн</sub>(СО) = U(СО) / 2. Расширенная неопределённость при k = 2 (P = 0,95).
-  </div>
+  <h1 id="pageTitle">Оценка неопределённости измерений — Сероводород (H₂S)</h1>
+  <div class="subtitle">ГОСТ 34100.3-2017 (GUM) • ГОСТ Р 50802-2021 (Газовая хроматография с ПФД) • Коэффициент охвата k = 2 (P = 0,95)</div>
 
   <div class="kpi-grid">
     <div class="kpi-card">
-      <div class="kpi-label">Аттестованное значение ГСО C₀</div>
-      <div class="kpi-val" id="kpi-c0">—</div>
+      <div class="kpi-title">Аттестованное значение СО (C₀)</div>
+      <div class="kpi-val" id="kpi_c0">14.50 млн⁻¹</div>
     </div>
-    <div class="kpi-card">
-      <div class="kpi-label">Измеренное среднее Y ± U (k=2)</div>
-      <div class="kpi-val" id="kpi-yu">—</div>
+    <div class="kpi-card kpi-calc">
+      <div class="kpi-title">Среднее серии (Yср, n = 13)</div>
+      <div class="kpi-val" id="kpi_yavg">14.81 млн⁻¹</div>
     </div>
-    <div class="kpi-card">
-      <div class="kpi-label">Суммарная / расширенная отн. неопр.</div>
-      <div class="kpi-val" id="kpi-uc">—</div>
+    <div class="kpi-card kpi-calc">
+      <div class="kpi-title">Суммарная станд. неопр. (uc,отн)</div>
+      <div class="kpi-val" id="kpi_uc">5.20 %</div>
     </div>
-    <div class="kpi-card ok" id="kpi-check-card">
-      <div class="kpi-label">Попадание C₀ в интервал Y ± U</div>
-      <div class="kpi-val" id="kpi-check">—</div>
+    <div class="kpi-card kpi-calc">
+      <div class="kpi-title">Расширенная неопр. (Uотн / ±U)</div>
+      <div class="kpi-val" id="kpi_uext">10.40% (±1.54)</div>
+    </div>
+    <div class="kpi-card kpi-calc">
+      <div class="kpi-title">Доверительный интервал (Y ± U)</div>
+      <div class="kpi-val" id="kpi_ci">14.81 ± 1.54 млн⁻¹</div>
+    </div>
+    <div class="kpi-card kpi-calc">
+      <div class="kpi-title">Проверка попадания C₀</div>
+      <div class="kpi-val" id="kpi_hit"><span class="badge-ok">Да (в пределах ±U)</span></div>
     </div>
   </div>
 
   <div class="main-grid">
-    <div class="left-col">
-      <div>
-        <div class="section-title">1. Оценка неопределённости по типу B (инструментальная и СО)</div>
+    <div>
+      <div class="block-gap">
+        <div class="section-title">1. Исходные данные и неопределённость по Типу B</div>
         <table>
           <thead>
             <tr>
-              <th style="text-align:left;">Источник неопределённости</th>
-              <th style="width:82px;">Ввод</th>
-              <th style="width:74px;">u<sub>B,отн</sub>, %</th>
+              <th>Источник неопределённости</th>
+              <th style="width: 72px;">Значение</th>
+              <th style="width: 82px;">Закон / k</th>
+              <th style="width: 68px;">uотн, %</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td class="left">Предел отн. СКО хроматографа, δ, % (нормальное)</td>
-              <td><input type="number" step="0.1" id="in-gc" oninput="recalc()"></td>
-              <td class="num-bold" id="out-gc">—</td>
-            </tr>
-            <tr class="zebra">
-              <td class="left">Газовый микрошприц (0,1 мл), предел a, % (прямоуг. a/√3)</td>
-              <td><input type="number" step="0.1" id="in-gsyr" oninput="recalc()"></td>
-              <td class="num-bold" id="out-gsyr">—</td>
+              <td class="left">Паспортное значение СО (C₀), млн⁻¹</td>
+              <td class="input-cell"><input type="text" id="in_c0" oninput="recalc(true)"></td>
+              <td class="calc-start">Опорное</td>
+              <td class="calc">—</td>
             </tr>
             <tr>
-              <td class="left">Жидкостный микрошприц (10 мкл), предел a, % (прямоуг. a/√3)</td>
-              <td><input type="number" step="0.1" id="in-lsyr" oninput="recalc()"></td>
-              <td class="num-bold" id="out-lsyr">—</td>
-            </tr>
-            <tr class="zebra">
-              <td class="left">Аттестованное значение в нефти по паспорту ГСО, C₀, млн⁻¹</td>
-              <td><input type="number" step="0.01" id="in-c0" oninput="recalc()"></td>
-              <td>—</td>
+              <td class="left">Расшир. неопр. паспорта U(СО), % (k=2)</td>
+              <td class="input-cell"><input type="text" id="in_uso" oninput="recalc(true)"></td>
+              <td class="calc-start">Норм. / 2</td>
+              <td class="calc" id="ub_so">—</td>
             </tr>
             <tr>
-              <td class="left">Аттестованное значение компонента в ПГС по паспорту, % об.</td>
-              <td><input type="number" step="0.00001" id="in-pgs" oninput="recalc()"></td>
-              <td>—</td>
+              <td class="left">Хроматограф «Кристалл-5000» (δ, %)</td>
+              <td class="input-cell"><input type="text" id="in_chr" oninput="recalc(true)"></td>
+              <td class="calc-start">Прямоуг. / √3</td>
+              <td class="calc" id="ub_chr">—</td>
             </tr>
-            <tr class="zebra">
-              <td class="left">Паспортная расширенная неопределённость ПГС (k=2), % об.</td>
-              <td><input type="number" step="0.00001" id="in-upgs" oninput="recalc()"></td>
-              <td class="num-bold" id="out-so">—</td>
+            <tr>
+              <td class="left">Газовый шприц 0,5 мл (погр. a, %)</td>
+              <td class="input-cell"><input type="text" id="in_gs" oninput="recalc(true)"></td>
+              <td class="calc-start">Прямоуг. / √3</td>
+              <td class="calc" id="ub_gs">—</td>
+            </tr>
+            <tr>
+              <td class="left">Жидкостный микрошприц 10 мкл (a, %)</td>
+              <td class="input-cell"><input type="text" id="in_ls" oninput="recalc(true)"></td>
+              <td class="calc-start">Прямоуг. / √3</td>
+              <td class="calc" id="ub_ls">—</td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <div>
-        <div class="section-title">2. Бюджет неопределённости измерений (вклады в дисперсию)</div>
+        <div class="section-title">2. Бюджет неопределённости измерений</div>
         <table>
           <thead>
             <tr>
-              <th style="text-align:left;">Источник неопределённости</th>
-              <th style="width:52px;">Тип</th>
-              <th style="width:34px;">ν</th>
-              <th style="width:62px;">u<sub>отн</sub>, %</th>
-              <th style="width:68px;">Вклад, %</th>
+              <th>Составляющая бюджета</th>
+              <th style="width: 58px;">Тип</th>
+              <th style="width: 68px;">uᵢ,отн, %</th>
+              <th style="width: 68px;">Вклад, %</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td class="left">Повторяемость измерений (СКО среднего, n = 13)</td>
-              <td>Тип А</td>
-              <td>12</td>
-              <td id="b-ua-u">—</td>
-              <td class="num-bold" id="b-ua-w">—</td>
-            </tr>
-            <tr class="zebra">
-              <td class="left">Хроматограф (отн. СКО выходного сигнала)</td>
-              <td>Тип В</td>
-              <td>∞</td>
-              <td id="b-gc-u">—</td>
-              <td class="num-bold" id="b-gc-w">—</td>
+              <td class="left">Случайная составляющая серии (uA)</td>
+              <td class="calc-start">Тип А</td>
+              <td class="calc" id="b_ua_u">—</td>
+              <td class="calc" id="b_ua_w">—</td>
             </tr>
             <tr>
-              <td class="left">Микрошприц газовый (0,1 мл)</td>
-              <td>Тип В</td>
-              <td>∞</td>
-              <td id="b-gs-u">—</td>
-              <td class="num-bold" id="b-gs-w">—</td>
-            </tr>
-            <tr class="zebra">
-              <td class="left">Микрошприц жидкостный (10 мкл)</td>
-              <td>Тип В</td>
-              <td>∞</td>
-              <td id="b-ls-u">—</td>
-              <td class="num-bold" id="b-ls-w">—</td>
+              <td class="left">Аттестованное значение ГСО (ПГС)</td>
+              <td class="calc-start">Тип В</td>
+              <td class="calc" id="b_so_u">—</td>
+              <td class="calc" id="b_so_w">—</td>
             </tr>
             <tr>
-              <td class="left">Стандартный образец ГСО 10607-2015</td>
-              <td>Тип В</td>
-              <td>∞</td>
-              <td id="b-so-u">—</td>
-              <td class="num-bold" id="b-so-w">—</td>
+              <td class="left">Хроматограф «Кристалл-5000»</td>
+              <td class="calc-start">Тип В</td>
+              <td class="calc" id="b_chr_u">—</td>
+              <td class="calc" id="b_chr_w">—</td>
             </tr>
-            <tr class="summary-row">
-              <td class="left" colspan="3">Суммарная отн. неопределённость u<sub>c,отн</sub> / Контроль суммы:</td>
-              <td class="num-blue" id="b-sum-u">—</td>
-              <td class="num-blue" id="b-sum-w">—</td>
+            <tr>
+              <td class="left">Газовый шприц (дозирование ПГС)</td>
+              <td class="calc-start">Тип В</td>
+              <td class="calc" id="b_gs_u">—</td>
+              <td class="calc" id="b_gs_w">—</td>
+            </tr>
+            <tr>
+              <td class="left">Жидкостный микрошприц (проба)</td>
+              <td class="calc-start">Тип В</td>
+              <td class="calc" id="b_ls_u">—</td>
+              <td class="calc" id="b_ls_w">—</td>
+            </tr>
+            <tr class="total-row">
+              <td class="left">Суммарная стандартная неопр. (uc)</td>
+              <td class="calc-start">А + В</td>
+              <td class="calc" id="b_tot_u">—</td>
+              <td class="calc" id="b_tot_w">100.0%</td>
             </tr>
           </tbody>
         </table>
@@ -399,267 +205,253 @@
     </div>
 
     <div>
-      <div class="section-title" id="typea-title">3. Оценивание по типу А — Сероводород (H₂S) (n = 13, ν = 12)</div>
+      <div class="section-title">3. Оценка неопределённости по Типу А (серия n = 13 параллельных определений, млн⁻¹)</div>
       <table>
         <thead>
           <tr>
-            <th style="width:32px;">№</th>
-            <th style="width:68px;">Шифр пробы</th>
-            <th style="width:92px;">Исполнитель</th>
-            <th style="width:66px;">C1, млн⁻¹</th>
-            <th style="width:66px;">C2, млн⁻¹</th>
-            <th style="width:68px;">Среднее<br>C<sub>ср,i</sub>, млн⁻¹</th>
-            <th style="width:66px;">r<sub>k</sub> = |C1−C2|,<br>млн⁻¹</th>
-            <th style="width:54px;">Предел r,<br>млн⁻¹</th>
-            <th style="width:74px;">(C<sub>ср,i</sub> − Y<sub>ср</sub>)²,<br>млн⁻²</th>
-            <th style="width:74px;">СКО среднего<br>u<sub>A</sub>, млн⁻¹</th>
+            <th style="width: 34px;">№</th>
+            <th style="width: 66px;">Замер C₁</th>
+            <th style="width: 66px;">Замер C₂</th>
+            <th style="width: 66px;">Среднее<br>Cср,i</th>
+            <th style="width: 58px;">Разность<br>rk</th>
+            <th style="width: 52px;">Норм.<br>r</th>
+            <th style="width: 68px;">Откл.<br>Cср,i − Yср</th>
+            <th style="width: 76px;">Квадрат откл.<br>(Cср,i − Yср)²</th>
+            <th style="width: 76px;">СКО среднего<br>uA, млн⁻¹</th>
           </tr>
         </thead>
-        <tbody id="typea-body"></tbody>
+        <tbody id="seriesBody"></tbody>
       </table>
     </div>
   </div>
 
   <div class="footer-bar">
-    <div class="hint">
-      <span class="hint-box"></span>
-      <span>Жёлтые ячейки доступны для редактирования — попробуйте изменить данные паспорта или параллельные замеры.</span>
+    <div class="notes">
+      <strong>Методика расчёта (ГОСТ 34100.3-2017 / ГОСТ Р 50802-2021):</strong> жёлтые поля открыты для редактирования — попробуйте изменить любой замер в серии или погрешность оборудования, чтобы увидеть пересчёт бюджета вкладов и доверительного интервала <strong>Y ± U</strong>.
     </div>
-    <div class="actions">
-      <button class="btn btn-reset" onclick="resetDemo()">Сбросить к демо-примеру</button>
-      <button class="btn btn-print" onclick="window.print()">Печать / PDF</button>
+    <div class="btns">
+      <button class="act btn-demo" onclick="resetCurrent()">Сбросить к демо-данным</button>
+      <button class="act btn-print" onclick="window.print()">Печать / PDF</button>
     </div>
   </div>
 </div>
 
 <script>
-const DEFAULT_DATA = [
+const COMP_DATA = [
   {
-    name: "Сероводород (H₂S)",
-    gc: 6, gsyr: 5, lsyr: 5,
-    c0: 14.17, pgs: 0.00142, upgs: 0.00011,
-    rows: [
-      ["01-ПГС", "Оператор 1", 12.91, 11.86],
-      ["02-ПГС", "Оператор 1", 16.23, 15.88],
-      ["03-ПГС", "Оператор 2", 18.35, 16.72],
-      ["04-ПГС", "Оператор 2", 14.81, 15.12],
-      ["05-ПГС", "Оператор 3", 14.75, 14.18],
-      ["06-ПГС", "Оператор 3", 13.34, 13.48],
-      ["07-ПГС", "Оператор 3", 13.20, 14.11],
-      ["08-ПГС", "Оператор 3", 15.38, 14.68],
-      ["09-ПГС", "Оператор 2", 16.58, 17.22],
-      ["10-ПГС", "Оператор 2", 14.68, 15.67],
-      ["11-ПГС", "Оператор 2", 16.44, 16.51],
-      ["12-ПГС", "Оператор 2", 14.33, 14.11],
-      ["13-ПГС", "Оператор 4", 10.59, 11.71]
+    title: 'Оценка неопределённости измерений — Сероводород (H₂S)',
+    c0: '14.50', uso: '7.50', chr: '5.00', gs: '2.00', ls: '1.50',
+    series: [
+      ['14.20', '14.80'], ['15.10', '15.60'], ['13.90', '14.30'], ['14.70', '15.20'],
+      ['16.10', '16.50'], ['13.40', '13.80'], ['14.50', '14.90'], ['15.40', '15.90'],
+      ['13.80', '14.20'], ['14.90', '15.30'], ['14.10', '14.60'], ['15.80', '16.30'],
+      ['13.60', '14.10']
     ]
   },
   {
-    name: "Метилмеркаптан (CH₃SH)",
-    gc: 6, gsyr: 5, lsyr: 5,
-    c0: 9.88, pgs: 0.00099, upgs: 0.00008,
-    rows: [
-      ["01-ПГС", "Оператор 1", 9.20, 8.60],
-      ["02-ПГС", "Оператор 1", 11.40, 10.30],
-      ["03-ПГС", "Оператор 2", 11.38, 10.35],
-      ["04-ПГС", "Оператор 2", 9.06, 9.26],
-      ["05-ПГС", "Оператор 3", 10.25, 9.80],
-      ["06-ПГС", "Оператор 3", 8.30, 8.30],
-      ["07-ПГС", "Оператор 3", 9.80, 10.20],
-      ["08-ПГС", "Оператор 3", 9.80, 9.45],
-      ["09-ПГС", "Оператор 2", 10.50, 10.85],
-      ["10-ПГС", "Оператор 2", 8.95, 9.50],
-      ["11-ПГС", "Оператор 2", 10.43, 10.74],
-      ["12-ПГС", "Оператор 2", 9.10, 8.75],
-      ["13-ПГС", "Оператор 4", 10.65, 11.55]
+    title: 'Оценка неопределённости измерений — Метилмеркаптан (CH₃SH)',
+    c0: '9.80', uso: '8.00', chr: '5.00', gs: '2.00', ls: '1.50',
+    series: [
+      ['9.60', '10.00'], ['10.10', '10.50'], ['9.40', '9.80'], ['9.90', '10.30'],
+      ['10.40', '10.80'], ['9.20', '9.60'], ['9.70', '10.10'], ['10.20', '10.60'],
+      ['9.50', '9.90'], ['10.00', '10.40'], ['9.60', '10.00'], ['10.30', '10.70'],
+      ['9.30', '9.70']
     ]
   },
   {
-    name: "Этилмеркаптан (C₂H₅SH)",
-    gc: 6, gsyr: 5, lsyr: 5,
-    c0: 8.19, pgs: 0.00082, upgs: 0.00007,
-    rows: [
-      ["01-ПГС", "Оператор 1", 6.66, 6.31],
-      ["02-ПГС", "Оператор 1", 8.09, 8.71],
-      ["03-ПГС", "Оператор 2", 9.07, 8.29],
-      ["04-ПГС", "Оператор 2", 7.69, 7.74],
-      ["05-ПГС", "Оператор 3", 7.55, 7.20],
-      ["06-ПГС", "Оператор 3", 7.12, 7.01],
-      ["07-ПГС", "Оператор 3", 7.20, 7.39],
-      ["08-ПГС", "Оператор 3", 8.21, 8.01],
-      ["09-ПГС", "Оператор 2", 8.83, 9.14],
-      ["10-ПГС", "Оператор 2", 7.55, 7.90],
-      ["11-ПГС", "Оператор 2", 8.66, 8.94],
-      ["12-ПГС", "Оператор 2", 7.39, 7.63],
-      ["13-ПГС", "Оператор 4", 7.98, 8.71]
+    title: 'Оценка неопределённости измерений — Этилмеркаптан (C₂H₅SH)',
+    c0: '7.60', uso: '8.20', chr: '5.00', gs: '2.00', ls: '1.50',
+    series: [
+      ['7.40', '7.80'], ['7.90', '8.20'], ['7.20', '7.60'], ['7.70', '8.00'],
+      ['8.10', '8.40'], ['7.10', '7.40'], ['7.50', '7.90'], ['8.00', '8.30'],
+      ['7.30', '7.70'], ['7.80', '8.10'], ['7.40', '7.80'], ['8.00', '8.40'],
+      ['7.20', '7.50']
     ]
   }
 ];
 
-let state = JSON.parse(JSON.stringify(DEFAULT_DATA));
-let currentIdx = 0;
+let curIdx = 0;
 
-function getLimitR(avg) {
-  if (avg <= 3.0) return 1.0;
-  if (avg <= 10.0) return 1.5;
-  if (avg <= 30.0) return 3.0;
+function pNum(s) {
+  if (s === null || s === undefined) return NaN;
+  const c = String(s).trim().replace(',', '.');
+  return c === '' ? NaN : Number(c);
+}
+
+function getR(x) {
+  if (x <= 3) return 1.0;
+  if (x <= 10) return 1.5;
+  if (x <= 30) return 3.0;
   return 5.0;
 }
 
-function buildTable() {
-  const item = state[currentIdx];
-  document.getElementById("typea-title").textContent =
-    `3. Оценивание по типу А — ${item.name} (n = 13, ν = 12)`;
-
-  document.getElementById("in-gc").value = item.gc;
-  document.getElementById("in-gsyr").value = item.gsyr;
-  document.getElementById("in-lsyr").value = item.lsyr;
-  document.getElementById("in-c0").value = item.c0;
-  document.getElementById("in-pgs").value = item.pgs;
-  document.getElementById("in-upgs").value = item.upgs;
-
-  const tbody = document.getElementById("typea-body");
-  tbody.innerHTML = "";
-
-  item.rows.forEach((r, idx) => {
-    const tr = document.createElement("tr");
-    if (idx % 2 === 1) tr.className = "zebra";
-    tr.innerHTML = `
-      <td>${idx + 1}</td>
-      <td>${r[0]}</td>
-      <td>${r[1]}</td>
-      <td><input type="number" step="0.01" id="c1-${idx}" value="${r[2]}" oninput="updateRow(${idx})"></td>
-      <td><input type="number" step="0.01" id="c2-${idx}" value="${r[3]}" oninput="updateRow(${idx})"></td>
-      <td class="num-bold" id="avg-${idx}">—</td>
-      <td id="rk-${idx}">—</td>
-      <td id="lim-${idx}">—</td>
-      <td id="sq-${idx}">—</td>
-      ${idx === 0 ? `<td rowspan="13" class="ua-merged" id="ua-cell">—</td>` : ""}
+function buildSeriesRows() {
+  const tb = document.getElementById('seriesBody');
+  tb.innerHTML = '';
+  for (let i = 0; i < 13; i++) {
+    const tr = document.createElement('tr');
+    let html = `
+      <td>${i + 1}</td>
+      <td class="input-cell"><input type="text" id="s1_${i}" oninput="recalc(true)"></td>
+      <td class="input-cell"><input type="text" id="s2_${i}" oninput="recalc(true)"></td>
+      <td class="calc-start" id="savg_${i}">—</td>
+      <td class="calc" id="srk_${i}">—</td>
+      <td class="calc" id="srlim_${i}">—</td>
+      <td class="calc" id="sdev_${i}">—</td>
+      <td class="calc" id="ssq_${i}">—</td>
     `;
-    tbody.appendChild(tr);
-  });
-
-  const trSum = document.createElement("tr");
-  trSum.className = "summary-row";
-  trSum.innerHTML = `
-    <td colspan="5" style="text-align:right; padding-right:10px;">Y<sub>ср</sub> =</td>
-    <td class="num-blue" id="ysr-cell">—</td>
-    <td colspan="2" style="text-align:right; padding-right:8px;">Σ(C<sub>ср,i</sub> − Y<sub>ср</sub>)² =</td>
-    <td class="num-blue" id="sumsq-cell">—</td>
-    <td class="num-blue" id="ua-bot-cell">—</td>
+    if (i === 0) {
+      html += `<td class="ua-col" rowspan="13" id="ua_abs">—</td>`;
+    }
+    tr.innerHTML = html;
+    tb.appendChild(tr);
+  }
+  const tot = document.createElement('tr');
+  tot.className = 'total-row';
+  tot.innerHTML = `
+    <td colspan="3" class="left">Среднее Yср / Сумма квадратов Σ</td>
+    <td class="calc-start" id="tot_yavg">—</td>
+    <td class="calc">—</td>
+    <td class="calc">—</td>
+    <td class="calc" id="tot_dev">0.00</td>
+    <td class="calc" id="tot_sq">—</td>
+    <td class="calc-start" id="ua_rel">—</td>
   `;
-  tbody.appendChild(trSum);
+  tb.appendChild(tot);
 }
 
-function updateRow(idx) {
-  const c1 = parseFloat(document.getElementById(`c1-${idx}`).value) || 0;
-  const c2 = parseFloat(document.getElementById(`c2-${idx}`).value) || 0;
-  state[currentIdx].rows[idx][2] = c1;
-  state[currentIdx].rows[idx][3] = c2;
-  recalc();
-}
-
-function recalc() {
-  const item = state[currentIdx];
-  item.gc = parseFloat(document.getElementById("in-gc").value) || 0;
-  item.gsyr = parseFloat(document.getElementById("in-gsyr").value) || 0;
-  item.lsyr = parseFloat(document.getElementById("in-lsyr").value) || 0;
-  item.c0 = parseFloat(document.getElementById("in-c0").value) || 0;
-  item.pgs = parseFloat(document.getElementById("in-pgs").value) || 0;
-  item.upgs = parseFloat(document.getElementById("in-upgs").value) || 0;
-
-  const uGc = item.gc;
-  const uGs = item.gsyr / Math.sqrt(3);
-  const uLs = item.lsyr / Math.sqrt(3);
-  const uSoRelPct = item.pgs > 0 ? ((item.upgs / item.pgs) * 100) / 2 : 0;
-
-  document.getElementById("out-gc").textContent = uGc.toFixed(2);
-  document.getElementById("out-gsyr").textContent = uGs.toFixed(2);
-  document.getElementById("out-lsyr").textContent = uLs.toFixed(2);
-  document.getElementById("out-so").textContent = uSoRelPct.toFixed(2);
-
-  const avgs = item.rows.map(r => (r[2] + r[3]) / 2);
-  const ysr = avgs.reduce((a, b) => a + b, 0) / avgs.length;
-
-  let sumSq = 0;
-  avgs.forEach((avg, idx) => {
-    const rk = Math.abs(item.rows[idx][2] - item.rows[idx][3]);
-    const lim = getLimitR(avg);
-    const sq = Math.pow(avg - ysr, 2);
-    sumSq += sq;
-
-    document.getElementById(`avg-${idx}`).textContent = avg.toFixed(3);
-    document.getElementById(`rk-${idx}`).textContent = rk.toFixed(2);
-    document.getElementById(`lim-${idx}`).textContent = lim.toFixed(1);
-    document.getElementById(`sq-${idx}`).textContent = sq.toFixed(4);
+function loadComp(idx) {
+  curIdx = idx;
+  const d = COMP_DATA[idx];
+  document.getElementById('pageTitle').textContent = d.title;
+  document.getElementById('in_c0').value = d.c0;
+  document.getElementById('in_uso').value = d.uso;
+  document.getElementById('in_chr').value = d.chr;
+  document.getElementById('in_gs').value = d.gs;
+  document.getElementById('in_ls').value = d.ls;
+  d.series.forEach((pair, i) => {
+    document.getElementById(`s1_${i}`).value = pair[0];
+    document.getElementById(`s2_${i}`).value = pair[1];
   });
-
-  const n = avgs.length;
-  const uA = Math.sqrt(sumSq / (n * (n - 1)));
-  const uARel = ysr > 0 ? (uA / ysr) * 100 : 0;
-
-  document.getElementById("ua-cell").textContent = uA.toFixed(4);
-  document.getElementById("ysr-cell").textContent = ysr.toFixed(3);
-  document.getElementById("sumsq-cell").textContent = sumSq.toFixed(4);
-  document.getElementById("ua-bot-cell").textContent = uA.toFixed(4);
-
-  const dispTotal = uARel**2 + uGc**2 + uGs**2 + uLs**2 + uSoRelPct**2;
-  const ucRel = Math.sqrt(dispTotal);
-
-  const wUa = dispTotal > 0 ? (uARel**2 / dispTotal) * 100 : 0;
-  const wGc = dispTotal > 0 ? (uGc**2 / dispTotal) * 100 : 0;
-  const wGs = dispTotal > 0 ? (uGs**2 / dispTotal) * 100 : 0;
-  const wLs = dispTotal > 0 ? (uLs**2 / dispTotal) * 100 : 0;
-  const wSo = dispTotal > 0 ? (uSoRelPct**2 / dispTotal) * 100 : 0;
-
-  document.getElementById("b-ua-u").textContent = uARel.toFixed(2);
-  document.getElementById("b-gc-u").textContent = uGc.toFixed(2);
-  document.getElementById("b-gs-u").textContent = uGs.toFixed(2);
-  document.getElementById("b-ls-u").textContent = uLs.toFixed(2);
-  document.getElementById("b-so-u").textContent = uSoRelPct.toFixed(2);
-
-  document.getElementById("b-ua-w").textContent = wUa.toFixed(2) + "%";
-  document.getElementById("b-gc-w").textContent = wGc.toFixed(2) + "%";
-  document.getElementById("b-gs-w").textContent = wGs.toFixed(2) + "%";
-  document.getElementById("b-ls-w").textContent = wLs.toFixed(2) + "%";
-  document.getElementById("b-so-w").textContent = wSo.toFixed(2) + "%";
-
-  document.getElementById("b-sum-u").textContent = ucRel.toFixed(2) + "%";
-  document.getElementById("b-sum-w").textContent = (wUa + wGc + wGs + wLs + wSo).toFixed(1) + "%";
-
-  const Urel = 2 * ucRel;
-  const Uabs = ysr * (Urel / 100);
-  const low = ysr - Uabs;
-  const high = ysr + Uabs;
-  const isOk = item.c0 >= low && item.c0 <= high;
-
-  document.getElementById("kpi-c0").textContent = `${item.c0.toFixed(2)} млн⁻¹`;
-  document.getElementById("kpi-yu").textContent = `${ysr.toFixed(2)} ± ${Uabs.toFixed(2)} млн⁻¹`;
-  document.getElementById("kpi-uc").textContent = `uc = ${ucRel.toFixed(2)}% | U = ${Urel.toFixed(2)}%`;
-
-  const card = document.getElementById("kpi-check-card");
-  card.className = isOk ? "kpi-card ok" : "kpi-card bad";
-  document.getElementById("kpi-check").textContent =
-    `${isOk ? "Да" : "Нет"} (${low.toFixed(2)} – ${high.toFixed(2)})`;
+  recalc(false);
 }
 
-function switchTab(idx) {
-  currentIdx = idx;
-  document.querySelectorAll(".tab-btn").forEach((b, i) => {
-    b.classList.toggle("active", i === idx);
-  });
-  buildTable();
-  recalc();
+function switchComp(idx) {
+  [0, 1, 2].forEach(i => document.getElementById(`tab_${i}`).classList.toggle('active', i === idx));
+  loadComp(idx);
 }
 
-function resetDemo() {
-  state = JSON.parse(JSON.stringify(DEFAULT_DATA));
-  buildTable();
-  recalc();
+function resetCurrent() {
+  loadComp(curIdx);
 }
 
-buildTable();
-recalc();
+function recalc(flash = false) {
+  const c0 = pNum(document.getElementById('in_c0').value);
+  const uso = pNum(document.getElementById('in_uso').value);
+  const chr = pNum(document.getElementById('in_chr').value);
+  const gs = pNum(document.getElementById('in_gs').value);
+  const ls = pNum(document.getElementById('in_ls').value);
+
+  const ub_so = isNaN(uso) ? 0 : uso / 2;
+  const ub_chr = isNaN(chr) ? 0 : chr / Math.sqrt(3);
+  const ub_gs = isNaN(gs) ? 0 : gs / Math.sqrt(3);
+  const ub_ls = isNaN(ls) ? 0 : ls / Math.sqrt(3);
+
+  document.getElementById('ub_so').textContent = isNaN(uso) ? '—' : ub_so.toFixed(2);
+  document.getElementById('ub_chr').textContent = isNaN(chr) ? '—' : ub_chr.toFixed(2);
+  document.getElementById('ub_gs').textContent = isNaN(gs) ? '—' : ub_gs.toFixed(2);
+  document.getElementById('ub_ls').textContent = isNaN(ls) ? '—' : ub_ls.toFixed(2);
+
+  const avgs = [];
+  for (let i = 0; i < 13; i++) {
+    const v1 = pNum(document.getElementById(`s1_${i}`).value);
+    const v2 = pNum(document.getElementById(`s2_${i}`).value);
+    if (!isNaN(v1) && !isNaN(v2)) {
+      const m = (v1 + v2) / 2;
+      const rk = Math.abs(v1 - v2);
+      const rlim = getR(m);
+      avgs.push(m);
+      document.getElementById(`savg_${i}`).textContent = m.toFixed(2);
+      document.getElementById(`srk_${i}`).textContent = rk.toFixed(2);
+      document.getElementById(`srlim_${i}`).textContent = rlim.toFixed(1);
+    } else {
+      avgs.push(NaN);
+      document.getElementById(`savg_${i}`).textContent = '—';
+      document.getElementById(`srk_${i}`).textContent = '—';
+      document.getElementById(`srlim_${i}`).textContent = '—';
+    }
+  }
+
+  const validAvgs = avgs.filter(v => !isNaN(v));
+  const n = validAvgs.length;
+  let yavg = NaN, sumSq = 0, uaAbs = 0, uaRel = 0;
+
+  if (n > 1) {
+    yavg = validAvgs.reduce((a, b) => a + b, 0) / n;
+    for (let i = 0; i < 13; i++) {
+      if (!isNaN(avgs[i])) {
+        const dev = avgs[i] - yavg;
+        const sq = dev * dev;
+        sumSq += sq;
+        document.getElementById(`sdev_${i}`).textContent = (dev >= 0 ? '+' : '') + dev.toFixed(3);
+        document.getElementById(`ssq_${i}`).textContent = sq.toFixed(4);
+      } else {
+        document.getElementById(`sdev_${i}`).textContent = '—';
+        document.getElementById(`ssq_${i}`).textContent = '—';
+      }
+    }
+    uaAbs = Math.sqrt(sumSq / (n * (n - 1)));
+    uaRel = yavg > 0 ? (uaAbs / yavg) * 100 : 0;
+  }
+
+  document.getElementById('tot_yavg').textContent = isNaN(yavg) ? '—' : yavg.toFixed(2);
+  document.getElementById('tot_sq').textContent = n > 1 ? sumSq.toFixed(4) : '—';
+  document.getElementById('ua_abs').textContent = n > 1 ? uaAbs.toFixed(4) : '—';
+  document.getElementById('ua_rel').textContent = n > 1 ? uaRel.toFixed(2) + '%' : '—';
+
+  const ucSq = uaRel * uaRel + ub_so * ub_so + ub_chr * ub_chr + ub_gs * ub_gs + ub_ls * ub_ls;
+  const ucRel = Math.sqrt(ucSq);
+  const uExtRel = 2 * ucRel;
+  const uExtAbs = !isNaN(yavg) ? yavg * (uExtRel / 100) : NaN;
+
+  const w = (u) => ucSq > 0 ? ((u * u) / ucSq) * 100 : 0;
+  document.getElementById('b_ua_u').textContent = uaRel.toFixed(2);
+  document.getElementById('b_ua_w').textContent = w(uaRel).toFixed(1) + '%';
+  document.getElementById('b_so_u').textContent = ub_so.toFixed(2);
+  document.getElementById('b_so_w').textContent = w(ub_so).toFixed(1) + '%';
+  document.getElementById('b_chr_u').textContent = ub_chr.toFixed(2);
+  document.getElementById('b_chr_w').textContent = w(ub_chr).toFixed(1) + '%';
+  document.getElementById('b_gs_u').textContent = ub_gs.toFixed(2);
+  document.getElementById('b_gs_w').textContent = w(ub_gs).toFixed(1) + '%';
+  document.getElementById('b_ls_u').textContent = ub_ls.toFixed(2);
+  document.getElementById('b_ls_w').textContent = w(ub_ls).toFixed(1) + '%';
+  document.getElementById('b_tot_u').textContent = ucRel.toFixed(2) + '%';
+
+  document.getElementById('kpi_c0').textContent = isNaN(c0) ? '—' : c0.toFixed(2) + ' млн⁻¹';
+  document.getElementById('kpi_yavg').textContent = isNaN(yavg) ? '—' : yavg.toFixed(2) + ' млн⁻¹';
+  document.getElementById('kpi_uc').textContent = ucRel.toFixed(2) + ' %';
+  document.getElementById('kpi_uext').textContent = isNaN(uExtAbs) ? '—' : `${uExtRel.toFixed(2)}% (±${uExtAbs.toFixed(2)})`;
+  document.getElementById('kpi_ci').textContent = isNaN(uExtAbs) ? '—' : `${yavg.toFixed(2)} ± ${uExtAbs.toFixed(2)} млн⁻¹`;
+
+  if (!isNaN(c0) && !isNaN(yavg) && !isNaN(uExtAbs)) {
+    const hit = Math.abs(yavg - c0) <= uExtAbs;
+    document.getElementById('kpi_hit').innerHTML = hit
+      ? '<span class="badge-ok">Да (в пределах ±U)</span>'
+      : '<span class="badge-fail">Нет (выход за ±U)</span>';
+  } else {
+    document.getElementById('kpi_hit').textContent = '—';
+  }
+
+  if (flash) {
+    document.querySelectorAll('td.calc, td.calc-start, td.ua-col, .kpi-calc').forEach(el => {
+      el.classList.add('flash');
+      setTimeout(() => el.classList.remove('flash'), 350);
+    });
+  }
+}
+
+buildSeriesRows();
+loadComp(0);
 </script>
 </body>
 </html>
