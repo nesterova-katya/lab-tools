@@ -372,7 +372,7 @@ function calcWater(flash = false) {
       const RVal = avg <= 1.0 ? 0.20 : 0.10 * avg;
       const dSO = c * d / 100;
       const cd = (1 / Math.sqrt(2)) * Math.sqrt(RVal * RVal - (rVal * rVal) / 2 + dSO * dSO);
-      const dl = 0.84 * Math.sqrt(RVal * RVal - (rVal * rVal) / 2);
+      const dl = (RVal * (1.96 / 2.77)) * 0.84;
       const ok = r6(kk) <= r6(cd);
       document.getElementById(`wat_avg_${i}`).textContent = avg.toFixed(2);
       document.getElementById(`wat_kk_${i}`).textContent = kk.toFixed(2);
