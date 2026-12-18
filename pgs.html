@@ -245,10 +245,14 @@ function recalc(flash = false) {
   });
 
   if (flash) {
-    document.querySelectorAll('td.calc, td.calc-blue').forEach(td => {
-      td.classList.add('flash');
-      setTimeout(() => td.classList.remove('flash'), 350);
-    });
+    const active = document.activeElement;
+    const row = active ? active.closest('tr') : null;
+    if (row) {
+      row.querySelectorAll('td.calc, td.calc-blue').forEach(td => {
+        td.classList.add('flash');
+        setTimeout(() => td.classList.remove('flash'), 350);
+      });
+    }
   }
 }
 
