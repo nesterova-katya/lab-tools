@@ -233,9 +233,10 @@ function pNum(v) {
 function r6(v) { return Math.round(v * 1e6) / 1e6; }
 
 function flashTab(panelId) {
-  const panel = document.getElementById(panelId);
-  if (!panel) return;
-  panel.querySelectorAll('td.calc, td.calc-start').forEach(td => {
+  const active = document.activeElement;
+  const row = active ? active.closest('tr') : null;
+  if (!row) return;
+  row.querySelectorAll('td.calc, td.calc-start').forEach(td => {
     td.classList.add('flash');
     setTimeout(() => td.classList.remove('flash'), 350);
   });
