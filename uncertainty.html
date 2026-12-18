@@ -59,6 +59,123 @@
     .container { box-shadow: none; padding: 0; max-width: 100%; }
     .top-bar, .btns { display: none !important; }
   }
+ /* --- МОБИЛЬНАЯ АДАПТАЦИЯ --- */
+@media screen and (max-width: 935px) {
+  html, body {
+    padding: 6px !important;
+    -webkit-text-size-adjust: 100% !important;
+    text-size-adjust: 100% !important;
+  }
+  .container {
+    padding: 12px 10px !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+  }
+  .top-bar {
+    gap: 8px !important;
+    margin-bottom: 10px !important;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 6px !important;
+  }
+  .tab-btn {
+    flex: 1 1 auto;
+    font-size: 11.5px !important;
+    padding: 6px 8px !important;
+    text-align: center;
+  }
+  h1 {
+    font-size: 16px !important;
+    line-height: 1.25 !important;
+  }
+  .subtitle {
+    font-size: 11.5px !important;
+    margin-bottom: 12px !important;
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+    margin-bottom: 14px !important;
+  }
+  .kpi-card {
+    padding: 8px 10px !important;
+  }
+  .kpi-title {
+    font-size: 10px !important;
+  }
+  .kpi-val {
+    font-size: 13.5px !important;
+  }
+  .main-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+  .main-grid > div {
+    min-width: 0;
+  }
+  .table-wrap {
+    width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+  }
+  .table-wrap::before {
+    content: "↔ Листайте таблицу пальцем влево-вправо";
+    display: block;
+    position: sticky;
+    left: 0;
+    font-size: 10.5px;
+    color: #1d4ed8;
+    background: #eff6ff;
+    padding: 4px 8px;
+    border-bottom: 1px solid #bfdbfe;
+    font-weight: 600;
+  }
+  table {
+    width: max-content !important;
+    min-width: 100% !important;
+    font-size: 10.5px !important;
+    margin: 0 !important;
+  }
+  th, td {
+    padding: 4px 5px !important;
+    white-space: nowrap;
+  }
+  td.left {
+    white-space: normal;
+    min-width: 150px;
+  }
+  td.input-cell input {
+    width: 58px !important;
+    min-width: 58px !important;
+    padding: 3px 2px !important;
+    font-size: 10.5px !important;
+  }
+  .footer-bar {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 10px !important;
+    margin-top: 12px !important;
+  }
+  .notes {
+    font-size: 11px !important;
+    padding: 8px 10px !important;
+  }
+  .btns {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+  }
+  .btns button.act {
+    flex: 1;
+    padding: 8px 10px !important;
+    font-size: 11.5px !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -107,6 +224,7 @@
     <div>
       <div class="block-gap">
         <div class="section-title">1. Исходные данные и неопределённость по Типу B</div>
+       <div class="table-wrap">
         <table>
           <thead>
             <tr>
@@ -153,6 +271,7 @@
 
       <div>
         <div class="section-title">2. Бюджет неопределённости измерений</div>
+       <div class="table-wrap">
         <table>
           <thead>
             <tr>
@@ -206,6 +325,7 @@
 
     <div>
       <div class="section-title">3. Оценка неопределённости по Типу А (серия n = 13 параллельных определений, млн⁻¹)</div>
+     <div class="table-wrap">
       <table>
         <thead>
           <tr>
