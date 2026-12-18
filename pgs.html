@@ -150,10 +150,13 @@ function toPpm(val, unit, k) {
 }
 
 function getLimits(x) {
-  if (x <= 3) return { r: 1.0, R: 1.5 };
-  if (x <= 10) return { r: 1.5, R: 3.0 };
-  if (x <= 30) return { r: 3.0, R: 6.0 };
-  return { r: 5.0, R: 11.0 };
+  if (x <= 3.0) return { r: 1.0, R: 1.5 };
+  if (x <= 10.0) return { r: 1.5, R: 3.0 };
+  if (x <= 30.0) return { r: 3.0, R: 6.0 };
+  if (x <= 50.0) return { r: 5.0, R: 11.0 };
+  if (x <= 100.0) return { r: 8.0, R: 17.0 };
+  if (x <= 150.0) return { r: 13.0, R: 26.0 };
+  return { r: 17.0, R: 30.0 };
 }
 
 function r6(v) { return Math.round(v * 1e6) / 1e6; }
