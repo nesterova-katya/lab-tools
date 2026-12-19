@@ -191,7 +191,7 @@
   </div>
 
   <h1 id="pageTitle">Оценка неопределённости измерений — Сероводород (H₂S)</h1>
-  <div class="subtitle">ГОСТ 34100.3-2017 (GUM) • ГОСТ Р 50802-2021 (Газовая хроматография с ПФД) • Коэффициент охвата k = 2 (P = 0,95)</div>
+  <div class="subtitle">ГОСТ 34100.3-2017 • ГОСТ Р 50802-2021 (Газовая хроматография с ПФД) • Коэффициент охвата k = 2 (P = 0,95)</div>
 
   <div class="kpi-grid">
     <div class="kpi-card">
@@ -225,7 +225,7 @@
       <div class="block-gap">
         <div class="section-title">1. Исходные данные и неопределённость по Типу B</div>
        <div class="table-wrap">
-        <table>
+        <table id="tableTypeB">
           <thead>
             <tr>
               <th>Источник неопределённости</th>
@@ -237,31 +237,31 @@
           <tbody>
             <tr>
               <td class="left">Паспортное значение СО (C₀), млн⁻¹</td>
-              <td class="input-cell"><input type="text" id="in_c0" oninput="recalc(true)"></td>
+              <td class="input-cell"><input type="text" id="in_c0" oninput="recalc('typeB')"></td>
               <td class="calc-start">Константа (C₀)</td>
               <td class="calc">—</td>
             </tr>
             <tr>
               <td class="left">Расшир. неопр. паспорта U(СО), % (k=2)</td>
-              <td class="input-cell"><input type="text" id="in_uso" oninput="recalc(true)"></td>
+              <td class="input-cell"><input type="text" id="in_uso" oninput="recalc('typeB')"></td>
               <td class="calc-start">Норм. / 2</td>
               <td class="calc" id="ub_so">—</td>
             </tr>
             <tr>
               <td class="left">Хроматограф «Кристалл-5000» (δ, %)</td>
-              <td class="input-cell"><input type="text" id="in_chr" oninput="recalc(true)"></td>
+              <td class="input-cell"><input type="text" id="in_chr" oninput="recalc('typeB')"></td>
               <td class="calc-start">Прямоуг. / √3</td>
               <td class="calc" id="ub_chr">—</td>
             </tr>
             <tr>
               <td class="left">Газовый шприц 0,5 мл (погр. a, %)</td>
-              <td class="input-cell"><input type="text" id="in_gs" oninput="recalc(true)"></td>
+              <td class="input-cell"><input type="text" id="in_gs" oninput="recalc('typeB')"></td>
               <td class="calc-start">Прямоуг. / √3</td>
               <td class="calc" id="ub_gs">—</td>
             </tr>
             <tr>
               <td class="left">Жидкостный микрошприц 10 мкл (a, %)</td>
-              <td class="input-cell"><input type="text" id="in_ls" oninput="recalc(true)"></td>
+              <td class="input-cell"><input type="text" id="in_ls" oninput="recalc('typeB')"></td>
               <td class="calc-start">Прямоуг. / √3</td>
               <td class="calc" id="ub_ls">—</td>
             </tr>
@@ -272,7 +272,7 @@
       <div>
         <div class="section-title">2. Бюджет неопределённости измерений</div>
        <div class="table-wrap">
-        <table>
+        <table id="tableBudget">
           <thead>
             <tr>
               <th>Составляющая бюджета</th>
@@ -412,8 +412,8 @@ function buildSeriesRows() {
     const tr = document.createElement('tr');
     let html = `
       <td>${i + 1}</td>
-      <td class="input-cell"><input type="text" id="s1_${i}" oninput="recalc(true)"></td>
-      <td class="input-cell"><input type="text" id="s2_${i}" oninput="recalc(true)"></td>
+      <td class="input-cell"><input type="text" id="s1_${i}" oninput="recalc('typeA', ${i})"></td>
+      <td class="input-cell"><input type="text" id="s2_${i}" oninput="recalc('typeA', ${i})"></td>
       <td class="calc-start" id="savg_${i}">—</td>
       <td class="calc" id="srk_${i}">—</td>
       <td class="calc" id="srlim_${i}">—</td>
@@ -465,7 +465,7 @@ function resetCurrent() {
   loadComp(curIdx);
 }
 
-function recalc(flash = false) {
+function recalc(mode = null, rowIdx = -1) {
   const c0 = pNum(document.getElementById('in_c0').value);
   const uso = pNum(document.getElementById('in_uso').value);
   const chr = pNum(document.getElementById('in_chr').value);
@@ -562,13 +562,32 @@ function recalc(flash = false) {
     document.getElementById('kpi_hit').textContent = '—';
   }
 
-  if (flash) {
-    document.querySelectorAll('td.calc, td.calc-start, td.ua-col, .kpi-calc').forEach(el => {
+   if (mode) {
+    const targets = [];
+    // Всегда подсвечиваем KPI и Бюджет (Таблицу 2)
+    document.querySelectorAll('.kpi-calc, #tableBudget td.calc, #tableBudget td.calc-start').forEach(el => targets.push(el));
+
+    if (mode === 'typeB') {
+      // Если меняли Тип B — подсвечиваем Таблицу 1
+      document.querySelectorAll('#tableTypeB td.calc, #tableTypeB td.calc-start').forEach(el => targets.push(el));
+    } else if (mode === 'typeA') {
+      // Если меняли замер в строке rowIdx — подсвечиваем только эту строку, столбец uA и итог серии
+      if (rowIdx >= 0) {
+        const rowEl = document.getElementById(`savg_${rowIdx}`)?.parentElement;
+        if (rowEl) {
+          rowEl.querySelectorAll('td.calc, td.calc-start').forEach(el => targets.push(el));
+        }
+      }
+      const uaCol = document.getElementById('ua_abs');
+      if (uaCol) targets.push(uaCol);
+      document.querySelectorAll('#seriesBody tr.total-row td.calc, #seriesBody tr.total-row td.calc-start').forEach(el => targets.push(el));
+    }
+
+    targets.forEach(el => {
       el.classList.add('flash');
-      setTimeout(() => el.classList.remove('flash'), 350);
+      setTimeout(() => el.classList.remove('flash'), 450);
     });
   }
-}
 
 buildSeriesRows();
 loadComp(0);
