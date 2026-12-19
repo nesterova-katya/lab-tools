@@ -551,7 +551,7 @@ function recalc(mode = null, rowIdx = -1) {
   document.getElementById('kpi_yavg').textContent = isNaN(yavg) ? '—' : yavg.toFixed(2) + ' млн⁻¹';
   document.getElementById('kpi_uc').textContent = ucRel.toFixed(2) + ' %';
   document.getElementById('kpi_uext').textContent = isNaN(uExtAbs) ? '—' : `${uExtRel.toFixed(2)}% (±${uExtAbs.toFixed(2)})`;
-  document.getElementById('kpi_ci').textContent = isNaN(uExtAbs) ? '—' : `${yavg.toFixed(2)} ± ${uExtAbs.toFixed(2)} млн⁻¹`;
+  document.getElementById('kpi_ci').textContent = isNaN(uExtAbs) ? '—' : `(${yavg.toFixed(2)} ± ${uExtAbs.toFixed(2)}) млн⁻¹`;
 
   if (!isNaN(c0) && !isNaN(yavg) && !isNaN(uExtAbs)) {
     const hit = Math.abs(yavg - c0) <= uExtAbs;
